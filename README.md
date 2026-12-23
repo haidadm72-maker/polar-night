@@ -4,4 +4,6 @@
 
 Files for the launcher of the game, nothing to download by hand.
 
-@mol_sph
+[![Instagram @mol_sph](https://img.shields.io/badge/Instagram-%40mol__sph-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/mol_sph/)
+
+**Instagram:** [@mol_sph](https://www.instagram.com/mol_sph/)
