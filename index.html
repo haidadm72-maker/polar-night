@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/flake.svg">
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6ac2da69">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -47,6 +47,13 @@
           <a class="primary" href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.25/PolarNight-Launcher.exe"><svg aria-hidden="true"><use href="#down"/></svg>Скачать лаунчер</a>
           <a class="how" href="#install">Как установить<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
+        <aside class="defender" aria-label="Защитник Windows">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 4 7.5 8 9 4-1.5 8-5 8-9V6Z"/><path d="M12 8v5m0 3v.1"/></svg>
+          <div>
+            <p><strong>Если Защитник Windows ругается, обновите его:</strong> Безопасность Windows → Защита от вирусов и угроз → Обновления защиты → Проверить наличие обновлений</p>
+            <p>При проверке этого лаунчера Защитник обнаружил угрозу. Не запускайте файл и не восстанавливайте его из карантина.</p>
+          </div>
+        </aside>
         <div class="meta">Windows 10 / 11 <span>·</span> 11,8 МБ <span>·</span> GitHub Releases</div>
         <a href="#check" class="verify">Файл без подписи Windows · Проверить SHA-256</a>
       </div>
@@ -87,8 +94,8 @@
           <p>Открой PowerShell в папке со скачанным файлом и выполни команду</p>
           <code>Get-FileHash .\PolarNight-Launcher.exe -Algorithm SHA256</code>
           <p>Сравни поле Hash с этой суммой</p>
-          <code>C52E1E824578CE3C967B0BBF319744CA6110E5C77B9D1ED944FCDC48663C1CF0</code>
-          <p>Совпадение подтверждает, что это тот же файл, который мы выложили. Если значения отличаются или ты сомневаешься в источнике, не запускай файл.</p>
+          <code>6AC2DA698C7165051D7827BE64824A8B5EAE99B7F479E3D226578DCACF19A845</code>
+          <p>Совпадение подтверждает только целостность файла. Если сумма отличается или антивирус обнаруживает угрозу, не запускай лаунчер.</p>
         </details>
       </div>
     </section>
