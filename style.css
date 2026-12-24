@@ -37,10 +37,6 @@ h1 em{display:block;font-style:normal;color:var(--ice)}
 .primary:hover{background:#d3f4ff;color:#080e15}
 .how,.source{font-size:15px;font-weight:750;gap:8px;width:max-content}
 .how svg,.source svg{width:17px;transform:rotate(90deg)}
-.defender{display:flex;gap:12px;max-width:575px;margin:0 0 16px;padding:14px 16px;border:1px solid #a3e5ff38;border-radius:13px;background:#0b1723ed;color:#d5e3ed;font-size:14px;line-height:1.55}
-.defender svg{margin-top:1px;color:var(--ice)}
-.defender strong{font-weight:800;color:#fff}
-.defender p+p{margin-top:8px;color:#ffdbad}
 .meta,.verify{font-size:13px;color:var(--dim)}
 .meta span{margin:0 6px}
 .verify{display:inline-block;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b3c1cd66}
@@ -108,8 +104,6 @@ dialog .row{gap:10px;margin-top:12px;font-size:14px}
   .lead br{display:none}
   .actions{margin:24px 0 14px;gap:18px;flex-wrap:wrap}
   .primary{padding:15px 21px;font-size:16px}
-  .defender{font-size:13px;padding:12px;gap:9px}
-  .defender svg{width:18px;height:18px}
   .meta,.verify{font-size:12px}
   .gallery{padding:40px 0}
   .controls{gap:7px}
