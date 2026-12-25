@@ -7,7 +7,7 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
-BASE = 'https://haidadm72-maker.github.io/polar-night/'
+BASE = 'https://pollarnight.com/'
 GITHUB = 'https://github.com/haidadm72-maker/polar-night/releases/tag/v'
 
 
