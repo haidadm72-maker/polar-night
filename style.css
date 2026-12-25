@@ -207,12 +207,19 @@ body:has(.intro):before{position:absolute;content:"";inset:0 0 auto;z-index:-1;h
  .clips,.latest [data-news]{gap:14px}
  .stats{grid-template-columns:.9fr 1.4fr 1.2fr auto}
 }
-@media(max-width:760px){
- header{height:68px}
+nav .telegram{display:flex;align-items:center;gap:6px;color:var(--ice)}
+.telegram svg{width:19px;height:19px;flex:none}
+@media(min-width:1081px) and (max-width:1320px){
+ nav{gap:18px;font-size:14px}
+}
+@media(max-width:1080px){
  .burger{display:grid;align-content:center;gap:5px}
  .burger i{width:16px;height:2px;background:white}
  nav{position:absolute;right:0;top:65px;display:none;flex-direction:column;align-items:stretch;padding:18px 22px;border-radius:16px;background:#0e1c26;border:1px solid var(--line);box-shadow:0 10px 36px #0008}
  nav.open,nav.open>a:not(.support){display:flex}
+}
+@media(max-width:760px){
+ header{height:68px}
  .hero{padding:98px 0 34px;min-height:0}
  .cover{inset:100px 0 auto;width:100%;height:clamp(350px,85vw,470px);object-position:43% 55%}
  .hero:after{top:99px;height:clamp(352px,85vw + 2px,472px);background:linear-gradient(var(--bg),#090f1690 25%,transparent 47%,transparent 64%,var(--bg))}
