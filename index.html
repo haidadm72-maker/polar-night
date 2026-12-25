@@ -17,9 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/flake.svg">
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=59ab5ef605">
+  <link rel="stylesheet" href="style.css?v=2d71173c77">
   <script src="releases.js?v=298cb30389" defer></script>
-  <script src="site.js?v=7103e840a5" defer></script>
+  <script src="site.js?v=d97590af5e" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -50,19 +50,16 @@
         <p class="lead">За окном −34 °C. Впереди — ночная трасса. <br>Выезжай один или зови друзей в поездку.</p>
         <div class="actions">
           <div class="download">
-          <button class="clod" aria-label="Клодик из лаунчера. Нажми, чтобы поговорить">
+          <canvas width="250" height="74" aria-hidden="true"></canvas>
+          <button class="clod" aria-label="Клодик из лаунчера. Нажми для озвучки с нецензурной лексикой">
             <span role="status"></span>
-            <svg viewBox="0 0 48 35" aria-hidden="true">
-              <path fill="#b85e41" d="M4 20h40v4H4z M8 24h4v11H8z M16 24h4v11h-4z M28 24h4v11h-4z M36 24h4v11h-4z"/>
-              <path fill="#d97757" d="M4 0h40v20H4z M0 10h48v7H0z"/>
-              <g fill="#1e1512"><path d="M12 6h4v8h-4z M32 6h4v8h-4z"/></g>
-            </svg>
           </button>
           <a class="primary" href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.25/PolarNight-Launcher.exe"><svg aria-hidden="true"><use href="#down"/></svg>Скачать бесплатно</a></div>
           <a class="watch" href="video/trailer.mp4" data-video><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
         </div>
         <div class="meta">Windows 10 / 11 <span>·</span> 11,8 МБ <span>·</span> <a href="#install">Как установить ↓</a></div>
         <a href="#check" class="verify">Файл без подписи Windows · Проверить SHA-256</a>
+        <button class="clodMute" hidden>Отключить звук Клодика</button>
       </div>
       <div class="scenes controls">
           <button class="prev" aria-label="Предыдущий фон"><svg><use href="#arrow"/></svg></button>

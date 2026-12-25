@@ -146,16 +146,18 @@ h1 em{background:linear-gradient(115deg,#bfefff,#7be5cc);background-clip:text;co
 .primary{background:#9df1da;border-radius:12px;box-shadow:0 0 34px #65fad422}
 .watch{font-weight:800;display:flex;gap:10px;align-items:center}
 .watch svg,.clips svg{background:#0b141969;backdrop-filter:blur(6px);border:1px solid #ffffff94;border-radius:50%;padding:11px;width:43px;height:43px}
-.clod{position:absolute;right:12%;bottom:100%;width:52px;height:42px;border:0;background:none!important;padding:0;align-items:end;z-index:2;animation:walk 11s ease-in-out infinite}
-.clod:hover,.clod.talk{animation-play-state:paused}
-.clod svg{width:43px;height:auto;stroke:none;overflow:visible;filter:drop-shadow(0 3px 5px #0006)}
-.clod g{transform-origin:50% 30%;animation:blink 3.7s infinite}
-.clod.talk svg{animation:hop .55s ease-in-out 2}
-.clod span:not(:empty){position:absolute;bottom:105%;background:#eef9ff;color:#12202b;border-radius:9px;padding:7px 10px;width:max-content;max-width:185px;font:750 13px/1.35 Manrope,sans-serif;box-shadow:0 6px 22px #0006}
-.clod span:not(:empty):after{content:"";position:absolute;left:calc(50% - 5px);bottom:-5px;border-top:6px solid #eef9ff;border-inline:5px solid transparent}
-@keyframes blink{94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@keyframes walk{0%,35%,100%{right:12%}48%,85%{right:54%}}
-@keyframes hop{50%{transform:translateY(-9px) rotate(-7deg)}}
+.download canvas{position:absolute;bottom:100%;left:0;width:100%;height:74px;pointer-events:none}
+.clod{position:absolute;bottom:100%;width:52px;height:42px;border:0;background:none!important;padding:0;z-index:2;touch-action:manipulation}
+.clodMute{display:block;border:0;width:auto;height:auto;border-radius:5px;color:var(--dim);font:600 12px Manrope,sans-serif;padding:5px 0}
+.clodMute:hover{color:var(--ice);background:transparent}
+@media(max-width:760px){.clodMute{margin:auto}}
+.clod span:not(:empty){position:absolute;bottom:2px;left:100%;pointer-events:none;background:#eef9ff;color:#12202b;border-radius:9px;padding:7px 10px;width:max-content;max-width:174px;font:750 13px/1.35 Manrope,sans-serif;box-shadow:0 6px 22px #0006}
+.clod.fromRight span:not(:empty){left:auto;right:100%}
+.clod span:not(:empty):after{content:"";position:absolute;right:100%;bottom:11px;border-right:6px solid #eef9ff;border-block:5px solid transparent}
+.clod.fromRight span:not(:empty):after{right:auto;left:100%;border-right:none;border-left:6px solid #eef9ff}
+.clodMute{position:absolute;top:100%}
+.hero .wrap{position:relative}
+@media(max-width:760px){.clodMute{left:0;right:0}}
 .scenes{position:absolute;bottom:58px;right:6.5%;gap:17px;font:550 12px var(--display);letter-spacing:.08em}
 .scenes button{background:#101a2180;backdrop-filter:blur(8px)}
 .stats{display:grid;grid-template-columns:1fr 1.4fr 1.3fr auto;border-block:1px solid var(--line);padding:28px 0;align-items:center}
@@ -221,7 +223,7 @@ body:has(.intro):before{position:absolute;content:"";inset:0 0 auto;z-index:-1;h
  .watch{justify-self:center;font-size:15px}
  .watch svg{width:34px;height:34px;padding:8px}
  .meta,.verify{text-align:center;display:block}
- .clod span:not(:empty){max-width:122px}
+ .clod span:not(:empty){max-width:min(174px,54vw);font-size:12px}
  .stats{grid-template-columns:1fr 1fr;gap:20px 8px;padding:22px 0}
  .stats a{font-size:12px}
  .videos,.latest,.chartBox,.archive{padding:38px 0}
@@ -234,4 +236,4 @@ body:has(.intro):before{position:absolute;content:"";inset:0 0 auto;z-index:-1;h
  .intro{padding:106px 0 36px}
  .intro h1{margin:18px 0;font-size:7.4vw}
 }
-@media(prefers-reduced-motion:reduce){.clod,.clod g,.clod.talk svg{animation:none}.clips img{transition:none}}
+@media(prefers-reduced-motion:reduce){.clips img{transition:none}}
