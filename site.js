@@ -263,6 +263,8 @@ const scenes = [frames[5], frames[0], frames[1]];
 let scene=0;
 function switchCover(step) {
   scene=(scene+step+scenes.length)%scenes.length;
+  if (scene === 0) cover.srcset = 'img/aurora-small.webp 1000w, img/aurora.webp 2400w';
+  else cover.removeAttribute('srcset');
   cover.src=scenes[scene].href;
   cover.alt=scenes[scene].querySelector('img').alt;
   document.querySelector('.scenes span').textContent='0'+(scene+1)+' / 03';

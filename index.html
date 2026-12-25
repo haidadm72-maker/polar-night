@@ -18,8 +18,8 @@
   <link rel="icon" href="img/flake.svg">
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=3af15bb488">
-  <script src="releases.js?v=bda657deea" defer></script>
-  <script src="site.js?v=67e40c50b8" defer></script>
+  <script src="releases.js?v=5a7a61e9d2" defer></script>
+  <script src="site.js?v=12f7aea868" defer></script>
   <script src="leaders.js?v=ce9e43a19f" defer></script>
   <script src="winter.js?v=aede3ca51c" defer></script>
   <script type="application/ld+json">
@@ -52,6 +52,10 @@
   }
 }
   </script>
+  <link rel="stylesheet" href="guide.css?v=94796512a5">
+  <!--videos-->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Полярная ночь · Трейлер игры", "thumbnailUrl": "https://haidadm72-maker.github.io/polar-night/img/trailer.webp", "contentUrl": "https://haidadm72-maker.github.io/polar-night/video/trailer.mp4", "duration": "PT24S", "uploadDate": "2026-12-25T05:01:53+03:00"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Полярная ночь · Ночной занос", "thumbnailUrl": "https://haidadm72-maker.github.io/polar-night/img/drift.webp", "contentUrl": "https://haidadm72-maker.github.io/polar-night/video/drift.mp4", "duration": "PT8S", "uploadDate": "2026-12-25T05:01:53+03:00"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Полярная ночь · За рулём", "thumbnailUrl": "https://haidadm72-maker.github.io/polar-night/img/wheel.webp", "contentUrl": "https://haidadm72-maker.github.io/polar-night/video/wheel.mp4", "duration": "PT6S", "uploadDate": "2026-12-25T05:01:53+03:00"}]</script>
+<!--end-videos-->
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -82,7 +86,7 @@
   </header>
   <main>
     <section class="hero" id="game" aria-labelledby="title">
-      <img class="cover" src="img/aurora.webp" fetchpriority="high" alt="BMW на зимней трассе под северным сиянием">
+      <img class="cover" srcset="img/aurora-small.webp 1000w, img/aurora.webp 2400w" sizes="100vw" src="img/aurora.webp" fetchpriority="high" alt="BMW на зимней трассе под северным сиянием">
       <div class="wrap">
         <div class="eyebrow"><span></span> Зимний автосимулятор</div>
         <h1 id="title">Полярная <em>ночь</em></h1>
@@ -107,10 +111,10 @@
       </div>
     </section>
     <div class="wrap stats">
-      <a href="updates.html"><strong data-version>2.37</strong>Версия игры</a>
-      <a href="updates.html#stats"><strong data-launcher>212</strong>Скачиваний лаунчера</a>
-      <a href="updates.html"><strong data-count>31</strong>Публичных релизов</a>
-      <a class="feed" href="https://github.com/haidadm72-maker/polar-night/releases">GitHub Releases<small data-status>Снимок от 25.12.2026</small></a>
+      <a href="updates.html"><strong data-version>2.38</strong>Версия игры</a>
+      <a href="updates.html#stats"><strong data-launcher>1336</strong>Скачиваний лаунчера</a>
+      <a href="updates.html"><strong data-count>32</strong>Публичных релизов</a>
+      <a class="feed" href="https://github.com/haidadm72-maker/polar-night/releases">GitHub Releases<small data-status>Статистика GitHub</small></a>
     </div>
     <section class="wrap videos" id="media">
       <h2>Игра в движении</h2>
@@ -120,6 +124,13 @@
         <a data-video href="video/wheel.mp4"><img src="img/wheel.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>За рулём</b><time>0:06</time></a>
       </div>
     </section>
+    <!--guide-->
+    <section class="wrap guide" id="garage">
+      <h2>Гараж</h2>
+      <p class="summary">Выбери машину и попробуй один из четырёх заездов. Для поездки по сети собери до четырёх игроков по коду.</p>
+      <div class="paths"><a href="bmw-e28.html">BMW E28</a><a href="bmw-e34.html">BMW E34</a><a href="bmw-e36.html">BMW E36</a><a href="nissan-350z.html">Nissan 350Z</a><a href="online.html">Как играть с друзьями →</a></div>
+    </section>
+<!--end-guide-->
     <section class="wrap gallery" id="shots" aria-labelledby="frames">
       <div class="row">
         <h2 id="frames">Кадры из игры</h2>
@@ -129,10 +140,10 @@
         </div>
       </div>
       <div class="strip">
-        <a href="img/blizzard.webp"><img src="img/blizzard.webp" alt="Nissan 350Z в метели"><svg aria-hidden="true"><use href="#expand"/></svg></a>
-        <a href="img/cabin.webp"><img src="img/cabin.webp" alt="Вид с водительского места на заснеженную дорогу"><svg aria-hidden="true"><use href="#expand"/></svg></a>
-        <a href="img/night.webp"><img src="img/night.webp" alt="BMW на пустой лесной трассе"><svg aria-hidden="true"><use href="#expand"/></svg></a>
-        <a href="img/forest.webp"><img src="img/forest.webp" alt="Свет фар на свежем снегу"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a href="img/blizzard.webp"><img loading="lazy" decoding="async" src="img/blizzard.webp" alt="Nissan 350Z в метели"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a href="img/cabin.webp"><img loading="lazy" decoding="async" src="img/cabin.webp" alt="Вид с водительского места на заснеженную дорогу"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a href="img/night.webp"><img loading="lazy" decoding="async" src="img/night.webp" alt="BMW на пустой лесной трассе"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a href="img/forest.webp"><img loading="lazy" decoding="async" src="img/forest.webp" alt="Свет фар на свежем снегу"><svg aria-hidden="true"><use href="#expand"/></svg></a>
         <a href="img/coupe.webp"><img loading="lazy" src="img/coupe.webp" alt="Nissan 350Z под фонарём"><svg aria-hidden="true"><use href="#expand"/></svg></a>
         <a href="img/aurora.webp"><img loading="lazy" src="img/aurora.webp" alt="Северное сияние над трассой"><svg aria-hidden="true"><use href="#expand"/></svg></a>
       </div>
@@ -148,7 +159,11 @@
     </section>
     <section class="wrap latest">
       <div class="row"><h2>Что нового</h2><a href="updates.html">Все обновления →</a></div>
-      <div data-news></div>
+      <div data-news><!--news-->
+<article><img src="img/aurora-small.webp" loading="lazy" alt=""><div><small>v2.38 · 25.12.2026</small><h3>Моды BeamNG и оптимизация</h3><p>Игра распознаёт больше модов BeamNG и может брать недостающие детали из установленной через Steam BeamNG.drive. У старых модов исправили пропажу дверей и бамперов, а новые машины можно красить.</p><a href="v2.38.html">Подробнее о версии 2.38 →</a></div></article>
+<article><img src="img/2.37.webp" loading="lazy" alt=""><div><small>v2.37 · 25.12.2026</small><h3>Боком навстречу</h3><p>В поездку с друзьями можно включить встречные машины, одни на всех. Поездка втроём больше не обрывается, если у двоих нет связи между собой. На встречке появились лихачи, лес не пропадает после 20 километров, помощники вождения выключаются одной кнопкой.</p><a href="v2.37.html">Подробнее о версии 2.37 →</a></div></article>
+<article><img src="img/2.36.webp" loading="lazy" alt=""><div><small>v2.36 · 25.12.2026</small><h3>Честная таблица лидеров</h3><p>Часы онлайн идут, только когда ты за рулём: в паузе, в меню и на стоящей машине счёт останавливается. Маты в именах таблица запикивает.</p><a href="v2.36.html">Подробнее о версии 2.36 →</a></div></article>
+<!--end-news--></div>
     </section>
     <section class="wrap install" id="install" aria-labelledby="setup">
       <div>
@@ -173,6 +188,16 @@
         </details>
       </div>
     </section>
+    <!--faq-->
+<section class="wrap questions" id="faq"><h2>Частые вопросы</h2>
+<details><summary>Где скачать «Полярную ночь» бесплатно?</summary><p>На этой странице нажми «Скачать бесплатно». Лаунчер установит игру и будет загружать обновления при запуске. Подписка для игры не нужна.</p></details>
+<details><summary>Можно играть на телефоне?</summary><p>Здесь доступна версия для ПК с Windows 10 или 11. Файл .exe не предназначен для Android и iPhone.</p></details>
+<details><summary>Что нужно для запуска на ПК?</summary><p>Нужны Windows 10 или 11, DirectX 12 и 5 ГБ свободного места. Для установки через лаунчер понадобится интернет.</p></details>
+<details><summary>Сколько человек может ехать вместе?</summary><p>До четырёх, включая ведущего. Создайте поездку и передайте друзьям код из шести знаков.</p></details>
+<details><summary>Подойдёт ли руль с педалями?</summary><p>Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.</p></details>
+<details><summary>Как обновить игру?</summary><p>Закрой игру и заново запусти лаунчер. Скачивать блоки с GitHub вручную не нужно.</p></details>
+</section>
+<!--end-faq-->
     <section class="wrap boost">
       <div><h2>Поддержать игру</h2><p>«Полярная ночь» бесплатна. Разовый донат помогает выпускать обновления. В дневнике разработки можно посмотреть, над чем мы работаем, и проголосовать за любимую машину.</p></div>
       <a class="support" href="https://boosty.to/polarnight"><svg aria-hidden="true"><use href="#heart"/></svg>Открыть Boosty</a>

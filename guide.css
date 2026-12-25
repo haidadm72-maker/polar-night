@@ -1,0 +1,13 @@
+.guide,.questions{padding:46px 0;border-top:1px solid var(--line)}
+.paths{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.paths a{display:block;border:1px solid #95d9f550;padding:11px 17px;border-radius:12px;background:#101e29;color:var(--ice);font-weight:750}
+.paths a:hover,.paths a:focus-visible{background:var(--ice);color:var(--bg)}
+.questions details{border-bottom:1px solid var(--line);padding:17px 0}
+.questions p,.story p{max-width:72ch;color:#d5e2ea;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+.story{padding:145px 0 64px;max-width:940px}
+.story h1{font:750 clamp(24px,4vw,54px)/1.22 var(--display);text-transform:none;letter-spacing:-.03em;overflow-wrap:anywhere;margin:24px 0}
+.story h2{font-size:clamp(19px,2vw,26px);margin:30px 0 10px}
+.story a,.story small{color:var(--ice)}
+.story .scene{width:100%;max-height:440px;object-fit:cover;border-radius:18px;margin-bottom:20px}
+.story .paths{margin-top:34px}
+@media(max-width:760px){.story{padding:105px 0 30px}.guide,.questions{padding:32px 0}.paths{gap:8px}.paths a{font-size:14px;padding:10px 12px}}
