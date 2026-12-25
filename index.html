@@ -23,7 +23,7 @@
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=3af15bb488">
   <script src="releases.js?v=2d707fe9f1" defer></script>
-  <script src="site.js?v=12f7aea868" defer></script>
+  <script src="site.js?v=8abe3ecfb7" defer></script>
   <script src="leaders.js?v=ce9e43a19f" defer></script>
   <script src="winter.js?v=aede3ca51c" defer></script>
   <script type="application/ld+json">
@@ -68,7 +68,7 @@
   </script>
   <link rel="stylesheet" href="guide.css?v=94796512a5">
   <!--videos-->
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Полярная ночь · Трейлер игры", "thumbnailUrl": "https://pollarnight.com/img/trailer.webp", "contentUrl": "https://pollarnight.com/video/trailer.mp4", "duration": "PT24S", "uploadDate": "2026-12-25T05:01:53+03:00"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Полярная ночь · Ночной занос", "thumbnailUrl": "https://pollarnight.com/img/drift.webp", "contentUrl": "https://pollarnight.com/video/drift.mp4", "duration": "PT8S", "uploadDate": "2026-12-25T05:01:53+03:00"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Полярная ночь · За рулём", "thumbnailUrl": "https://pollarnight.com/img/wheel.webp", "contentUrl": "https://pollarnight.com/video/wheel.mp4", "duration": "PT6S", "uploadDate": "2026-12-25T05:01:53+03:00"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://pollarnight.com/watch-trailer.html#video", "url": "https://pollarnight.com/watch-trailer.html", "mainEntityOfPage": "https://pollarnight.com/watch-trailer.html", "name": "Полярная ночь · Трейлер Polar Night", "description": "Зимняя поездка по заснеженной трассе в «Полярной ночи». Посмотри, как выглядит дорога в свете фар и северного сияния.", "thumbnailUrl": "https://pollarnight.com/img/trailer.webp", "contentUrl": "https://pollarnight.com/video/trailer.mp4", "duration": "PT24S", "uploadDate": "2026-12-25T05:01:53+03:00"}, {"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://pollarnight.com/watch-drift.html#video", "url": "https://pollarnight.com/watch-drift.html", "mainEntityOfPage": "https://pollarnight.com/watch-drift.html", "name": "Полярная ночь · Ночной занос", "description": "Короткий заезд по скользкой трассе в Polar Night. Посмотри, как машина уходит в занос на снегу.", "thumbnailUrl": "https://pollarnight.com/img/drift.webp", "contentUrl": "https://pollarnight.com/video/drift.mp4", "duration": "PT8S", "uploadDate": "2026-12-25T05:01:53+03:00"}, {"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://pollarnight.com/watch-wheel.html#video", "url": "https://pollarnight.com/watch-wheel.html", "mainEntityOfPage": "https://pollarnight.com/watch-wheel.html", "name": "Полярная ночь · За рулём", "description": "Вид из салона в Polar Night. За лобовым стеклом тёмный лес, а свет фар выхватывает из темноты заснеженную дорогу.", "thumbnailUrl": "https://pollarnight.com/img/wheel.webp", "contentUrl": "https://pollarnight.com/video/wheel.mp4", "duration": "PT6S", "uploadDate": "2026-12-25T05:01:53+03:00"}]</script>
 <!--end-videos-->
   <script defer src="analytics.js?v=5befb96d8e"></script>
 </head>
@@ -113,7 +113,7 @@
             <span role="status"></span>
           </button>
           <a class="primary" href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.31/PolarNight-Launcher.exe"><svg aria-hidden="true"><use href="#down"/></svg>Скачать бесплатно</a></div>
-          <a class="watch" href="video/trailer.mp4" data-video><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
+          <a class="watch" data-video="video/trailer.mp4" href="watch-trailer.html"><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
         </div>
         <div class="meta">Windows 10 / 11 <span>·</span> 10,7 МБ <span>·</span> <a href="#install">Как установить ↓</a> <span>·</span> <a lang="en" hreflang="en" href="en.html">English</a></div>
         <a href="#check" class="verify">Файл без подписи Windows · Проверить SHA-256</a>
@@ -134,9 +134,9 @@
     <section class="wrap videos" id="media">
       <h2>Игра в движении</h2>
       <div class="clips">
-        <a data-video href="video/trailer.mp4"><img src="img/trailer.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>Трейлер игры</b><time>0:24</time></a>
-        <a data-video href="video/drift.mp4"><img src="img/drift.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>Ночной занос</b><time>0:08</time></a>
-        <a data-video href="video/wheel.mp4"><img src="img/wheel.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>За рулём</b><time>0:06</time></a>
+        <a data-video="video/trailer.mp4" href="watch-trailer.html"><img src="img/trailer.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>Трейлер игры</b><time>0:24</time></a>
+        <a data-video="video/drift.mp4" href="watch-drift.html"><img src="img/drift.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>Ночной занос</b><time>0:08</time></a>
+        <a data-video="video/wheel.mp4" href="watch-wheel.html"><img src="img/wheel.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><b>За рулём</b><time>0:06</time></a>
       </div>
     </section>
     <!--guide-->

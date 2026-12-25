@@ -56,9 +56,9 @@ const player = document.querySelector('.player');
 const video = player.querySelector('video');
 document.querySelectorAll('[data-video]').forEach(link => {
   link.onclick = e => {
-    if (!player.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!link.dataset.video || !player.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    video.src = player.querySelector('a').href = link.href;
+    video.src = player.querySelector('a').href = link.dataset.video;
     player.showModal();
     video.play().catch(()=>{ /* Native controls remain available. */ });
   };

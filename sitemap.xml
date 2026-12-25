@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://pollarnight.com/</loc></url>
   <url><loc>https://pollarnight.com/updates.html</loc></url>
   <url><loc>https://pollarnight.com/v2.38.html</loc></url>
@@ -32,4 +32,28 @@
   <url><loc>https://pollarnight.com/mobile.html</loc></url>
   <url><loc>https://pollarnight.com/faq.html</loc></url>
   <url><loc>https://pollarnight.com/en.html</loc></url>
+  <url><loc>https://pollarnight.com/watch-trailer.html</loc><video:video>
+    <video:thumbnail_loc>https://pollarnight.com/img/trailer.webp</video:thumbnail_loc>
+    <video:title>Полярная ночь · Трейлер Polar Night</video:title>
+    <video:description>Зимняя поездка по заснеженной трассе в «Полярной ночи». Посмотри, как выглядит дорога в свете фар и северного сияния.</video:description>
+    <video:content_loc>https://pollarnight.com/video/trailer.mp4</video:content_loc>
+    <video:duration>24</video:duration>
+    <video:publication_date>2026-12-25T05:01:53+03:00</video:publication_date>
+  </video:video></url>
+  <url><loc>https://pollarnight.com/watch-drift.html</loc><video:video>
+    <video:thumbnail_loc>https://pollarnight.com/img/drift.webp</video:thumbnail_loc>
+    <video:title>Полярная ночь · Ночной занос</video:title>
+    <video:description>Короткий заезд по скользкой трассе в Polar Night. Посмотри, как машина уходит в занос на снегу.</video:description>
+    <video:content_loc>https://pollarnight.com/video/drift.mp4</video:content_loc>
+    <video:duration>8</video:duration>
+    <video:publication_date>2026-12-25T05:01:53+03:00</video:publication_date>
+  </video:video></url>
+  <url><loc>https://pollarnight.com/watch-wheel.html</loc><video:video>
+    <video:thumbnail_loc>https://pollarnight.com/img/wheel.webp</video:thumbnail_loc>
+    <video:title>Полярная ночь · За рулём</video:title>
+    <video:description>Вид из салона в Polar Night. За лобовым стеклом тёмный лес, а свет фар выхватывает из темноты заснеженную дорогу.</video:description>
+    <video:content_loc>https://pollarnight.com/video/wheel.mp4</video:content_loc>
+    <video:duration>6</video:duration>
+    <video:publication_date>2026-12-25T05:01:53+03:00</video:publication_date>
+  </video:video></url>
 </urlset>
