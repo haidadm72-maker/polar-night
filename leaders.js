@@ -21,12 +21,12 @@
       return li;
     });
   }
-  function show(box,list,format) {
+  function show(box,list,format,empty) {
     const clean = Array.isArray(list) ? list.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&Number.isFinite(r[1])).slice(0,50) : [];
     const open = box.querySelector('details')?.open;
     if (!clean.length) {
       const p = document.createElement('p');
-      p.textContent = 'Пока никого. Стань первым!';
+      p.textContent = empty;
       box.replaceChildren(p);
       return;
     }
@@ -49,8 +49,8 @@
       const response = await fetch(address,{credentials:'omit',signal:AbortSignal.timeout(8000)});
       if (!response.ok) throw new Error(response.status);
       const data = await response.json();
-      show(root.querySelector('[data-online]'),data.online,hours);
-      show(root.querySelector('[data-road]'),data.road,road);
+      show(root.querySelector('[data-online]'),data.online,hours,'Пока никто не набрал минуты с друзьями. Стань первым!');
+      show(root.querySelector('[data-road]'),data.road,road,'Пока никто не проехал и километра. Стань первым!');
       good = true;
       status.textContent = 'Обновлено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
     } catch (error) {
