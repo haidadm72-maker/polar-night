@@ -96,7 +96,7 @@ async function publicReleases() {
     if (!response.ok) throw new Error('GitHub '+response.status);
     const list = await response.json();
     for (const r of list) {
-      if (r.draft || r.prerelease || !r.published_at || !/^v\d+\.\d+$/.test(r.tag_name) || r.tag_name==='v2.31') continue;
+      if (r.draft || r.prerelease || !r.published_at || !/^v\d+\.\d+$/.test(r.tag_name)) continue;
       const version = r.tag_name.slice(1);
       const count = name => r.assets.find(a=>a.name===name)?.download_count;
       all.push({version,date:r.published_at,launcher:count('PolarNight-Launcher.exe') || 0,block:count('blocks-'+version+'-1.bin')});
