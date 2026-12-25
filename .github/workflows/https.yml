@@ -1,0 +1,36 @@
+name: Check and enable custom domain HTTPS
+on: workflow_dispatch
+permissions:
+  pages: write
+  contents: read
+concurrency: pollarnight-tls
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check certificate, require HTTPS and verify the public site
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/pages"
+          for step in {1..56}; do
+            config=$(gh api "$api")
+            [[ $(jq -r .cname <<< "$config") == pollarnight.com ]] || exit 1
+            jq -c '{https_enforced,certificate:.https_certificate.state}' <<< "$config"
+            if curl -fsS --max-time 15 https://pollarnight.com/ -o /tmp/home && grep -q 'https://pollarnight.com/' /tmp/home; then
+              if [[ $(jq -r .https_enforced <<< "$config") != true ]]; then
+                gh api -X PUT "$api" -F https_enforced=true --silent || { sleep 120; continue; }
+              fi
+              if curl -fsSL --max-time 15 https://www.pollarnight.com/ -o /tmp/www && grep -q 'Полярная ночь' /tmp/www &&
+                 [[ $(curl -sSI --max-time 15 -o /dev/null -w '%{redirect_url}' http://pollarnight.com/) == https://pollarnight.com/ ]] &&
+                 curl -fsS --max-time 15 https://pollarnight.com/sitemap.xml -o /tmp/map && grep -q 'https://pollarnight.com/updates.html' /tmp/map; then
+                echo 'Verified both HTTPS hosts, HTTP redirect and sitemap'
+                exit 0
+              fi
+            fi
+            gh api "$api/health" --jq '[.domain.is_valid,.alt_domain.is_valid]' || echo 'DNS check pending'
+            sleep 120
+          done
+          exit 1
