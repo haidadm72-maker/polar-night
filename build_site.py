@@ -89,6 +89,7 @@ def page(file, title, desc, content, photo='', index=True):
 <link rel="icon" href="img/flake.svg">
 <link rel="stylesheet" href="{versioned('style.css')}">
 <link rel="stylesheet" href="{versioned('guide.css')}">
+<script defer src="{versioned('analytics.js')}"></script>
 <script defer src="{versioned('releases.js')}"></script>
 <script defer src="{versioned('winter.js')}"></script>
 </head>
@@ -238,6 +239,7 @@ write('en.html',f'''<!doctype html>
 <link rel="icon" href="img/flake.svg">
 <link rel="stylesheet" href="{versioned('style.css')}">
 <link rel="stylesheet" href="{versioned('guide.css')}">
+<script defer src="{versioned('analytics.js')}"></script>
 <script defer src="{versioned('releases.js')}"></script>
 </head>
 {en_header}
@@ -270,7 +272,7 @@ for name,html in [('index.html',home),('updates.html',archive)]:
     for key,val in [('version',rows[0]['version']),('launcher',sum(r['launcher'] for r in rows)),('count',len(rows))]:
         html = re.sub(f'<strong data-{key}>[^<]*',f'<strong data-{key}>{val}',html)
     html = re.sub(r'<small data-status>[^<]*','<small data-status>Статистика GitHub',html)
-    for asset in ['releases.js','site.js','guide.css']:
+    for asset in ['releases.js','site.js','guide.css','analytics.js']:
         html = re.sub(re.escape(asset)+r'(\?v=\w+)?(?=")',versioned(asset),html)
     write(name,html)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
