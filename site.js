@@ -51,3 +51,42 @@ if (typeof modal.showModal === 'function') {
 const check = document.getElementById('check');
 if (location.hash === '#check') check.open = true;
 document.querySelector('.verify').onclick = () => { check.open = true; };
+
+const player = document.querySelector('.player');
+const video = player.querySelector('video');
+document.querySelectorAll('[data-video]').forEach(link => {
+  link.onclick = e => {
+    if (!player.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    video.src = player.querySelector('a').href = link.href;
+    player.showModal();
+    video.play().catch(()=>{ /* Native controls remain available. */ });
+  };
+});
+player.querySelector('.close').onclick = () => player.close();
+player.onclick = e => { if (e.target === player) player.close(); };
+player.onclose = () => { video.pause(); video.removeAttribute('src'); video.load(); };
+
+const clod = document.querySelector('.clod');
+const phrases = ['Мне за это не платят.', 'Автор спит, я работаю.', '«НУ ЧТО ТАМ», говорит. Работаю я!', 'Опять фичу просит…', 'Ещё одну правочку, ага.', 'Он на диване, я на кнопке.'];
+let reply=0, timer;
+clod.onclick = () => {
+  clearTimeout(timer);
+  clod.classList.add('talk');
+  clod.querySelector('span').textContent = phrases[reply++ % phrases.length];
+  timer = setTimeout(()=>{
+    clod.classList.remove('talk');
+    clod.querySelector('span').textContent = '';
+  },3200);
+};
+const cover = document.querySelector('.cover');
+const scenes = [frames[5], frames[0], frames[1]];
+let scene=0;
+function switchCover(step) {
+  scene=(scene+step+scenes.length)%scenes.length;
+  cover.src=scenes[scene].href;
+  cover.alt=scenes[scene].querySelector('img').alt;
+  document.querySelector('.scenes span').textContent='0'+(scene+1)+' / 03';
+}
+document.querySelector('.scenes .prev').onclick=()=>switchCover(-1);
+document.querySelector('.scenes .next').onclick=()=>switchCover(1);
