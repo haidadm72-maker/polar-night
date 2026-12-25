@@ -46,12 +46,13 @@ def notify(items):
     if not re.fullmatch("[a-zA-Z0-9-]{8,128}", key):
         raise ValueError("Invalid public IndexNow verification file")
     location = BASE + "indexnow.txt"
-    with urlopen(location, timeout=20) as response:
+    agent = "PolarNight-Publisher/1.0 (+https://pollarnight.com/)"
+    with urlopen(Request(location, headers={"User-Agent": agent}), timeout=20) as response:
         if response.read().decode().strip() != key:
             raise ValueError("Verification file mismatch")
     data = dict(host="pollarnight.com", key=key, keyLocation=location, urlList=items)
     request = Request("https://api.indexnow.org/indexnow", data=json.dumps(data).encode(),
-                      headers={"Content-Type": "application/json; charset=utf-8"})
+                      headers={"User-Agent": agent, "Content-Type": "application/json; charset=utf-8"})
     with urlopen(request, timeout=25) as response:
         print("IndexNow HTTP", response.status, "URLs", len(items))
         if response.status not in (200, 202):
