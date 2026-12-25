@@ -4,10 +4,27 @@
   const lights = document.querySelector('.garland');
   const snow = document.querySelector('.snowfall');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const ctx = snow.getContext('2d');
+  const ctx = snow?.getContext('2d');
   const colors = ['#ffb457','#ff6460','#ffdc87','#64eac5','#84cfff'];
-  let active = true, frame, previous = 0, time = 0, width, height, flakes;
-  try { active = localStorage.getItem('pn-winter') !== 'off'; } catch {}
+  if (!ctx || !lights || !toggle) return;
+  let preference, frame, previous = 0, time = 0, width, height, flakes;
+  const key = 'pn-winter';
+  try { preference = localStorage.getItem(key); } catch {}
+  function choose(value) {
+    preference = value;
+    try { localStorage.setItem(key,value); } catch {}
+  }
+  // A direct opt-in wins over reduced motion, only for this site. Consume
+  // the parameter once, so a later click on Off survives a reload.
+  const url = new URL(location.href);
+  if (url.searchParams.get('winter') === 'on') {
+    choose('on');
+    url.searchParams.delete('winter');
+    history.replaceState(history.state,'',url);
+  }
+  function moving() {
+    return preference === 'on' || (preference !== 'off' && !motion.matches);
+  }
   function resize() {
     width = document.documentElement.clientWidth;
     height = innerHeight;
@@ -68,20 +85,23 @@
   function sync() {
     cancelAnimationFrame(frame);
     const paused = document.hidden || !!document.querySelector('dialog[open]');
+    const active = preference !== 'off';
+    const animated = moving();
     snow.hidden=!active||paused;
+    lights.classList.toggle('still',!animated || paused);
+    document.body.classList.toggle('winterMotion',animated);
     lights.hidden=!active;
     document.body.classList.toggle('winter',active);
-    toggle.setAttribute('aria-pressed',String(active));
-    toggle.title = active ? 'Выключить снег и гирлянду' : 'Включить снег и гирлянду';
+    toggle.setAttribute('aria-pressed',String(animated));
+    toggle.title = animated ? 'Выключить снег и гирлянду' : 'Включить снегопад и мерцание гирлянды';
     toggle.setAttribute('aria-label',toggle.title);
     if(snow.hidden) return;
     draw(0);
     previous=performance.now();
-    if(!motion.matches)frame=requestAnimationFrame(loop);
+    if(animated)frame=requestAnimationFrame(loop);
   }
   toggle.onclick=()=>{
-    active=!active;
-    try{localStorage.setItem('pn-winter',active?'on':'off');}catch{}
+    choose(moving() ? 'off' : 'on');
     sync();
   };
   const observer=new MutationObserver(sync);

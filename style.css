@@ -262,4 +262,6 @@ body:has(.intro):before{position:absolute;content:"";inset:0 0 auto;z-index:-1;h
   .winterSwitch{margin-left:auto;margin-right:10px}
 }
 @media(max-width:360px){.logo{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.garland i{animation:none}}
+.garland.still i{animation:none}
+.winterSwitch{position:relative}
+.winterSwitch[aria-pressed=false]:after{content:"▶";position:absolute;right:-4px;bottom:-3px;font-size:10px;line-height:16px;width:16px;background:#9df1da;color:#081522;border-radius:50%}

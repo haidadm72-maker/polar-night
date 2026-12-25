@@ -136,9 +136,10 @@ function setupClodik() {
   };
   home.addEventListener('pointermove',e=>{pointer=e.clientX-home.getBoundingClientRect().left;});
   home.addEventListener('pointerleave',()=>{pointer=null;});
+  const moving = () => !reduced.matches || document.body.classList.contains('winterMotion');
   function update(dt) {
     age+=dt;
-    if (act==='walk' && !reduced.matches && !button.matches(':hover,:focus-visible')) {
+    if (act==='walk' && moving() && !button.matches(':hover,:focus-visible')) {
       x+=side*42*dt;
       if (x<=34 || x>=canvas.width-34) side*=-1;
       place();
@@ -167,7 +168,7 @@ function setupClodik() {
   }
   function draw(dt) {
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    const t=reduced.matches?0:age;
+    const t=moving()?age:0;
     const wave=Math.sin(t*10);
     const cry=act==='cry', dance=act==='dance';
     const left=Math.round(x)-24+(cry?Math.round(Math.sin(t*90)*2):0);
