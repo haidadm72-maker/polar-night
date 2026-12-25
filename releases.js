@@ -21,7 +21,7 @@ const notes = {
   '2.20': ['Поддержка старых видеокарт', 'Добавили упрощённую графику для компьютеров, на которых игра раньше не запускалась.'],
   '2.18': ['Глубокий снег', 'Машина приминает сугробы днищем и оставляет колеи. При ударе снег разлетается в стороны.']
 };
-const images = {'2.31':'2.31','2.30':'2.30','2.29':'2.29','2.28':'cabin','2.27':'2.27','2.26':'2.26'};
+const images = {'2.31':'2.31-new-year','2.30':'2.30','2.29':'2.29','2.28':'cabin','2.27':'2.27','2.26':'2.26'};
 const repo = 'haidadm72-maker/polar-night';
 const dateFormat = new Intl.DateTimeFormat('ru-RU',{dateStyle:'long', timeZone:'UTC'});
 const numbers = new Intl.NumberFormat('ru-RU');
@@ -107,7 +107,7 @@ async function publicReleases() {
 }
 async function startFeed() {
   try {
-    const local = await fetch('releases.json');
+    const local = await fetch('releases.json?v=7cb49de1d8');
     if (local.ok) renderReleases(await local.json(),false);
   } catch (error) { console.warn('Снимок релизов недоступен',error); }
   try { renderReleases(await publicReleases(),true); }
