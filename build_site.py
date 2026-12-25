@@ -225,11 +225,20 @@ for ru,en in [('Навигация','Navigation'),('Видео','Trailer'),('./#
     en_header = en_header.replace(ru,en)
 alternates = '\n'.join(line.strip() for line in home.splitlines() if 'rel="alternate" hreflang=' in line)
 urls.append('en.html')
+# Reuse the game identity and verified distribution links across locales.
+schema = json.loads(home.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
+schema.update(url=BASE+'en.html', inLanguage='en', name='Polar Night — Official Winter Driving Game for PC')
+schema['mainEntity'].update(name='Polar Night', alternateName='Полярная ночь', genre='Driving simulation',
+                            description='Drive through snowy forests in a free Windows driving simulator for one to four players.')
+
 write('en.html',f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polar Night — Free Winter Driving Game for Windows PC</title>
+<title>{schema["name"]}</title>
+<meta property="og:site_name" content="Polar Night">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <meta name="description" content="Download Polar Night from the official site. Drive through snowy forests alone or join up to three friends on a winter road under the northern lights.">
 <link rel="canonical" href="{BASE}en.html">
 {alternates}
@@ -249,6 +258,8 @@ write('en.html',f'''<!doctype html>
 <p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36 or Nissan 350Z. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
 <div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="video/trailer.mp4">Watch the trailer · 24 s</a></div>
 <img class="scene" src="img/aurora-small.webp" alt="Driving along a snowy road under the northern lights">
+<h2>Where to get Polar Night</h2>
+<p>Download the free launcher here on pollarnight.com or from <a href="https://polarnightgame.itch.io/polar-night">PolarNightGame on itch.io</a>. The game supports English and Russian. You can play solo or invite up to three friends.</p>
 <h2 id="install">Install on Windows</h2>
 <p>You need Windows 10 or 11, DirectX 12, an internet connection and 5 GB of free space. We recommend 16 GB of RAM and an NVIDIA RTX graphics card.</p>
 <p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>

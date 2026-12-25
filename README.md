@@ -4,7 +4,7 @@
 
 Здесь лежат файлы для лаунчера игры, скачивать их руками не нужно.
 
-Files for the launcher of the game, nothing to download by hand.
+Polar Night is a free winter driving simulator for Windows. [Download the game and watch the trailer](https://pollarnight.com/en.html) or visit [PolarNightGame on itch.io](https://polarnightgame.itch.io/polar-night).
 
 [![Instagram @mol_sph](https://img.shields.io/badge/Instagram-%40mol__sph-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/mol_sph/)
 
