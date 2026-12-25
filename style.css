@@ -237,3 +237,29 @@ body:has(.intro):before{position:absolute;content:"";inset:0 0 auto;z-index:-1;h
  .intro h1{margin:18px 0;font-size:7.4vw}
 }
 @media(prefers-reduced-motion:reduce){.clips img{transition:none}}
+
+/* Winter decorations stay outside the click targets. */
+.snowfall,.garland{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.garland{position:absolute;inset:79px 0 auto;height:42px;z-index:2}
+.garland svg{display:block;width:100%;height:42px;stroke:#172a30;stroke-width:2}
+.garland i{position:absolute;width:8px;height:12px;margin-left:-4px;border-radius:45% 45% 60% 60%;transform-origin:50% 0;background:radial-gradient(ellipse at 40% 45%,white 2%,currentColor 57%);box-shadow:0 1px 6px currentColor,0 2px 18px currentColor;animation:twinkle 3.6s ease-in-out infinite}
+.garland i:before{content:"";position:absolute;left:1px;top:-5px;width:6px;height:6px;background:#203938;border-radius:1px}
+@keyframes twinkle{0%,100%{opacity:.98}45%{opacity:.53}70%{opacity:.85}}
+.winterSwitch{margin-right:auto;margin-left:18px;width:38px;height:38px;flex:none}
+.winterSwitch svg{width:22px;height:22px}
+.winterSwitch[aria-pressed=true]{color:#ffdc87;border-color:#ffdc8770;background:#ffbd4020;box-shadow:0 0 14px #ffbf3420}
+@media(max-width:1000px){
+  .winterSwitch{margin-left:10px;width:34px;height:34px}
+  nav{gap:12px;font-size:13px}
+  nav .support{padding:10px 12px}
+  .logo{font-size:14px}
+}
+@media(max-width:760px){
+  .hero{padding-top:113px}
+  .intro{padding-top:121px}
+  .garland{top:65px}
+  .garland i{width:7px;height:10px}
+  .winterSwitch{margin-left:auto;margin-right:10px}
+}
+@media(max-width:360px){.logo{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.garland i{animation:none}}

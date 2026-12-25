@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/flake.svg">
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2d71173c77">
+  <link rel="stylesheet" href="style.css?v=2fb6705237">
   <script src="releases.js?v=298cb30389" defer></script>
+  <script src="winter.js?v=6862256243" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,8 +30,13 @@
     <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
   </svg>
+  <div class="garland" aria-hidden="true" hidden><svg preserveAspectRatio="none"><path/></svg></div>
+  <canvas class="snowfall" aria-hidden="true" hidden></canvas>
   <header class="wrap">
     <a href="./" class="logo"><img src="img/flake.svg" width="35" height="35" alt="">Polar Night</a>
+    <button class="winterSwitch" aria-label="Снег и гирлянда" aria-pressed="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17L21 7M6 5l1 4-4 1M18 19l-1-4 4-1M6 19l1-4-4-1M18 5l-1 4 4 1"/></svg>
+    </button>
     <nav aria-label="Навигация">
       <a href="./#media">Видео</a>
       <a href="./#shots">Галерея</a>

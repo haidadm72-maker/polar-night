@@ -73,6 +73,7 @@ function setupClodik() {
   const button = document.querySelector('.clod');
   const home = button.parentElement;
   const canvas = home.querySelector('canvas');
+  if (!canvas) return; // Older cached markup has only the static mascot.
   const ctx = canvas.getContext('2d');
   const bubble = button.querySelector('span');
   const mute = document.querySelector('.clodMute');
@@ -197,6 +198,12 @@ function setupClodik() {
       const blink=act==='nap'||(t>2.4&&t<2.56);
       const look=pointer===null?0:Math.sign(pointer-x)*2;
       for(const a of [12,32]) rect(a+look,blink?10:6,blink?6:4,blink?2:8,ink);
+    }
+    if (document.body.classList.contains('winter')) {
+      rect(7,-7,34,6,'#c52e42');rect(11,-11,26,4,'#e6454d');
+      rect(18,-15,14,4,'#ed5355');rect(28,-13,10,4,'#e6454d');
+      rect(36,-11,6,5,'#ca2e3a');rect(38,-9,7,7,'#fff9ec');
+      rect(3,-3,42,5,'#fff9ec');
     }
     if (act==='type') {
       rect(9,16,30,19,'#48505c');rect(11,18,26,15,'#242c35');rect(22,24,4,4,'#9fd8ff');
