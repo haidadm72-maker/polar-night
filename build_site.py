@@ -68,6 +68,7 @@ footer = archive[archive.index('  <footer'):]
 
 def page(file, title, desc, content, photo='', index=True):
     pages.add(file)
+    bottom = '<a href="guide.html">Первый заезд →</a>' if file == 'download.html' else '<a href="download.html">Скачать игру для Windows →</a>'
     if index:
         urls.append(file)
     robots = '' if index else '<meta name="robots" content="noindex,follow">'
@@ -97,7 +98,7 @@ def page(file, title, desc, content, photo='', index=True):
 <h1>{escape(title)}</h1>
 {picture}
 {content}
-<div class="paths"><a href="./#install">Скачать игру для Windows →</a>
+<div class="paths">{bottom}
 <a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a></div>
 </main>
 {footer}''')
@@ -165,10 +166,15 @@ page('online.html','Как играть с друзьями по сети','Му
 <h2>2. Передайте код друзьям</h2><p>Ведущий создаёт поездку в главном меню и отправляет друзьям код из шести знаков. Остальные выбирают подключение по коду. Для закрытой поездки отправляйте код лично.</p>
 <h2>3. Настройте дорогу</h2><p>Ведущий может менять погоду, время суток и столкновения на ходу. Для совместного заезда со встречными автомобилями включите трафик. Машины в потоке общие для всех участников.</p>
 <h2>Как связаться и вернуться в колонну</h2><p>Удерживай F2 для голосового чата или нажми T, чтобы написать сообщение. Громкость голосов меняется в настройках «Онлайн». Если отстал, нажми F8. После обрыва связи игра пробует вернуться в ту же поездку автоматически.</p>''','2.37')
+launcher = re.search(r'class="primary" href="(https://github[.]com/haidadm72-maker/polar-night/releases/download/[^"]+/PolarNight-Launcher[.]exe)"', home)[1]
+help_links = {"download": "Скачать игру", "requirements": "Системные требования", "guide": "Первый заезд",
+              "mobile": "На телефоне", "faq": "Помощь", "en": "English"}
+help_nav = ''.join(f'<a href="{slug}.html">{label}</a>' for slug,label in help_links.items())
 home = insert(home,'guide',f'''    <section class="wrap guide" id="garage">
       <h2>Гараж</h2>
       <p class="summary">Выбери машину и попробуй один из четырёх заездов. Для поездки по сети собери до четырёх игроков по коду.</p>
       <div class="paths">{links}<a href="online.html">Как играть с друзьями →</a></div>
+      <h2>Об игре</h2><div class="paths">{help_nav}</div>
     </section>''')
 faq = [
     ('Где скачать «Полярную ночь» бесплатно?', 'На этой странице нажми «Скачать бесплатно». Лаунчер установит игру и будет загружать обновления при запуске. Подписка для игры не нужна.'),
@@ -180,6 +186,80 @@ faq = [
 ]
 answers = '\n'.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
 home = insert(home,'faq',f'<section class="wrap questions" id="faq"><h2>Частые вопросы</h2>\n{answers}\n</section>')
+page('download.html','Скачать Polar Night бесплатно на ПК',
+     'Официальный лаунчер «Полярной ночи» для Windows 10 и 11. Как проверить файл, установить игру и получить обновления.',
+     f'''<p>Для установки нужен один файл — PolarNight-Launcher.exe. Игра бесплатная. Регистрация на GitHub и подписка на канал не нужны.</p>
+<div class="paths"><a href="{launcher}">Скачать лаунчер для Windows ↓</a><a href="requirements.html">Проверить требования</a></div>
+<h2>Как проверить скачанный файл</h2>
+<p>Кнопка ведёт в официальный репозиторий haidadm72-maker/polar-night на GitHub. У лаунчера нет цифровой подписи Windows. До запуска <a href="./#check">сверь SHA-256 с опубликованным значением</a>. Если хеш отличается или антивирус сообщает об угрозе, не запускай файл.</p>
+<h2>Установка и обновление</h2>
+<p>Выбери папку с 5 ГБ свободного места и нажми «Установить». Оставь подключение к интернету включённым до конца загрузки. Файлы .bin и .manifest лаунчер скачает сам.</p>
+<p>Если игра уже установлена, закрой её и запусти лаунчер снова. Номер релиза, где хранится установщик, может отличаться от текущей версии игры.</p>''')
+page('requirements.html','Системные требования Polar Night',
+     'Что нужно для запуска «Полярной ночи» на ПК и где в Windows посмотреть версию DirectX, объём памяти и модель видеокарты.',
+     '''<h2>Что нужно для установки</h2><p>Windows 10 или 11, DirectX 12, интернет и 5 ГБ свободного места на выбранном диске. Размер установщика меньше размера полной игры.</p>
+<h2>Как проверить свой компьютер</h2><p>Нажми Win + R, введи dxdiag и нажми Enter. На вкладке «Система» посмотри версию Windows, объём оперативной памяти и версию DirectX. На вкладке «Экран» найди модель видеокарты.</p>
+<p>Рекомендуем 16 ГБ оперативной памяти и видеокарту NVIDIA RTX. Это ориентир для выбора компьютера. Частота кадров зависит от разрешения, настроек и нагрузки на процессор.</p>
+<h2>Перед загрузкой</h2><p>В проводнике открой «Этот компьютер» и проверь остаток места именно на диске с папкой игры. Для управления можно использовать клавиатуру или руль с педалями.</p>''')
+page('guide.html','Первый заезд в Polar Night',
+     'Как начать поездку в «Полярной ночи», настроить управление и вернуться к друзьям на зимней трассе.',
+     '''<h2>Сначала проверь управление</h2><p>Открой настройки управления и посмотри назначения газа, тормоза, ручника и смены камеры. Если играешь с рулём, проверь направление поворота и отклик обеих педалей до выезда.</p>
+<h2>Почувствуй сцепление</h2><p>Начни одиночную поездку на <a href="bmw-e36.html">BMW E36</a>. На прямом участке разгонись и плавно затормози. Запомни, сколько места заняла остановка. Перед следующим поворотом сбрось скорость заранее и добавляй газ, когда машина выровняется.</p>
+<h2>Как вернуться к друзьям</h2><p>В <a href="online.html">сетевой поездке</a> удерживай F2 для голосового чата или нажми T для сообщения. Если потерял колонну, нажми F8.</p>''','cabin')
+page('mobile.html','Можно ли играть в Polar Night на телефоне?',
+     'Чем версия «Полярной ночи» для Windows отличается от мобильного приложения и где следить за объявлениями для Android и iPhone.',
+     '''<p>На официальном сайте сейчас доступна версия для компьютера с Windows 10 или 11. Лаунчер .exe не устанавливается на Android и iPhone.</p>
+<h2>Если ты открыл сайт на телефоне</h2><p>Перешли себе ссылку <a href="download.html">pollarnight.com/download.html</a> и открой её на компьютере. На телефоне можно посмотреть <a href="video/trailer.mp4">трейлер</a> и <a href="./#shots">кадры из игры</a>.</p>
+<h2>Где узнать о мобильной версии</h2><p>Следи за <a href="https://t.me/polarnight96">официальным Telegram-каналом</a>. Здесь нет официальной ссылки на APK или приложение для iOS. Не устанавливай файлы от имени проекта из сторонних раздач.</p>''')
+page('faq.html','Помощь игрокам Polar Night',
+     'Почему лаунчер и игра имеют разные версии, как проверить загрузку, подключиться к друзьям и настроить звук.',
+     '''<h2>Почему скачивается старый релиз?</h2><p>Номер в адресе на GitHub относится к лаунчеру. Запусти его для обновления и сравни версию установленной игры с <a href="updates.html">историей версий</a>.</p>
+<h2>Нашёл копию игры со сбором денег. Это обязательно?</h2><p>Нет. Игра доступна бесплатно на <a href="download.html">официальной странице загрузки</a>. Для установки не нужно оплачивать публикацию игры в Steam.</p>
+<h2>Почему друг не может подключиться?</h2><p>Сравните версии игры, проверьте код из шести знаков и набор модов. В одной поездке помещаются четыре игрока вместе с ведущим. <a href="online.html">Инструкция для ведущего и гостей</a>.</p>
+<h2>Почему я слышу мотор, но не слышу друзей?</h2><p>Проверь громкость голосов в настройках «Онлайн» и устройство вывода в разделе «Звук». Попроси друга удерживать F2 во время разговора.</p>''')
+en_header = header
+for ru,en in [('Навигация','Navigation'),('Видео','Trailer'),('./#media','video/trailer.mp4'),('Галерея','Gallery'),
+              ('Лидеры','Rankings'),('Обновления','Updates (RU)'),('Установка','Install'),('./#install','#install'),
+              ('Поддержать','Support'),('Открыть меню','Open menu'),('Официальный Telegram-канал Полярной ночи','Official Telegram channel')]:
+    en_header = en_header.replace(ru,en)
+alternates = '\n'.join(line.strip() for line in home.splitlines() if 'rel="alternate" hreflang=' in line)
+urls.append('en.html')
+write('en.html',f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Night — Free Winter Driving Game for Windows PC</title>
+<meta name="description" content="Download Polar Night from the official site. Drive through snowy forests alone or join up to three friends on a winter road under the northern lights.">
+<link rel="canonical" href="{BASE}en.html">
+{alternates}
+<meta property="og:title" content="Polar Night — Official PC game">
+<meta property="og:image" content="{BASE}img/share.jpg">
+<meta property="og:url" content="{BASE}en.html">
+<link rel="icon" href="img/flake.svg">
+<link rel="stylesheet" href="{versioned('style.css')}">
+<link rel="stylesheet" href="{versioned('guide.css')}">
+<script defer src="{versioned('releases.js')}"></script>
+</head>
+{en_header}
+<main class="wrap story">
+<a href="./" lang="ru" hreflang="ru">На русском →</a>
+<h1>Polar Night</h1>
+<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36 or Nissan 350Z. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
+<div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="video/trailer.mp4">Watch the trailer · 24 s</a></div>
+<img class="scene" src="img/aurora-small.webp" alt="Driving along a snowy road under the northern lights">
+<h2 id="install">Install on Windows</h2>
+<p>You need Windows 10 or 11, DirectX 12, an internet connection and 5 GB of free space. We recommend 16 GB of RAM and an NVIDIA RTX graphics card.</p>
+<p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
+<p>Choose a folder and click «Установить» (Install). Open the launcher again to get updates. You do not need a subscription, a GitHub account or a donation.</p>
+<h2>Drive with friends</h2>
+<p>Use the same game version and car mods. The host creates a session and shares a six-character code with up to three friends. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
+<h2>Is there a mobile download?</h2>
+<p>The download on this site is for Windows PCs. The installer cannot run on Android or iOS.</p>
+</main>
+<footer class="wrap"><span>Polar Night</span><a href="./">Русский</a><a href="https://t.me/polarnight96">Official Telegram</a></footer>
+</body></html>
+''')
+
 videos = []
 for slug,label,seconds in [('trailer','Трейлер игры',24),('drift','Ночной занос',8),('wheel','За рулём',6)]:
     videos.append({'@context':'https://schema.org','@type':'VideoObject','name':'Полярная ночь · '+label,
