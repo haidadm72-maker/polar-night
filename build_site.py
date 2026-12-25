@@ -66,7 +66,7 @@ header = archive[archive.index('<body>'):archive.index('  <main>')].replace(' ar
 footer = archive[archive.index('  <footer'):]
 
 
-def page(file, title, desc, content, photo='', index=True):
+def page(file, title, desc, content, photo='', index=True, video=None):
     pages.add(file)
     bottom = '<a href="guide.html">Первый заезд →</a>' if file == 'download.html' else '<a href="download.html">Скачать игру для Windows →</a>'
     if index:
@@ -74,13 +74,19 @@ def page(file, title, desc, content, photo='', index=True):
     robots = '' if index else '<meta name="robots" content="noindex,follow">'
     picture = f'<img class="scene" src="img/{photo}.webp" alt="Кадр из игры «Полярная ночь»">' if photo else ''
     image = f'img/{photo}.webp' if photo else 'img/share.jpg'
+    back = '<a href="./">← Полярная ночь</a>' if not video else ''
+    video_meta = ''
+    if video:
+        image = video['thumbnailUrl'].removeprefix(BASE)
+        video_meta = ('<meta property="og:type" content="video.other">\n'
+                      '<script type="application/ld+json">' + json.dumps(video, ensure_ascii=False) + '</script>')
     write(file, f'''<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} — Полярная ночь</title>
 <meta name="description" content="{escape(desc[:170])}">
-{robots}
+{robots}{video_meta}
 <link rel="canonical" href="{BASE}{file}">
 <meta property="og:title" content="{escape(title)} — Полярная ночь">
 <meta property="og:description" content="{escape(desc[:170])}">
@@ -95,7 +101,7 @@ def page(file, title, desc, content, photo='', index=True):
 </head>
 {header}
 <main class="wrap story">
-<a href="./">← Полярная ночь</a>
+{back}
 <h1>{escape(title)}</h1>
 {picture}
 {content}
@@ -210,7 +216,7 @@ page('guide.html','Первый заезд в Polar Night',
 page('mobile.html','Можно ли играть в Polar Night на телефоне?',
      'Чем версия «Полярной ночи» для Windows отличается от мобильного приложения и где следить за объявлениями для Android и iPhone.',
      '''<p>На официальном сайте сейчас доступна версия для компьютера с Windows 10 или 11. Лаунчер .exe не устанавливается на Android и iPhone.</p>
-<h2>Если ты открыл сайт на телефоне</h2><p>Перешли себе ссылку <a href="download.html">pollarnight.com/download.html</a> и открой её на компьютере. На телефоне можно посмотреть <a href="video/trailer.mp4">трейлер</a> и <a href="./#shots">кадры из игры</a>.</p>
+<h2>Если ты открыл сайт на телефоне</h2><p>Перешли себе ссылку <a href="download.html">pollarnight.com/download.html</a> и открой её на компьютере. На телефоне можно посмотреть <a href="watch-trailer.html">трейлер</a> и <a href="./#shots">кадры из игры</a>.</p>
 <h2>Где узнать о мобильной версии</h2><p>Следи за <a href="https://t.me/polarnight96">официальным Telegram-каналом</a>. Здесь нет официальной ссылки на APK или приложение для iOS. Не устанавливай файлы от имени проекта из сторонних раздач.</p>''')
 page('faq.html','Помощь игрокам Polar Night',
      'Почему лаунчер и игра имеют разные версии, как проверить загрузку, подключиться к друзьям и настроить звук.',
@@ -219,7 +225,7 @@ page('faq.html','Помощь игрокам Polar Night',
 <h2>Почему друг не может подключиться?</h2><p>Сравните версии игры, проверьте код из шести знаков и набор модов. В одной поездке помещаются четыре игрока вместе с ведущим. <a href="online.html">Инструкция для ведущего и гостей</a>.</p>
 <h2>Почему я слышу мотор, но не слышу друзей?</h2><p>Проверь громкость голосов в настройках «Онлайн» и устройство вывода в разделе «Звук». Попроси друга удерживать F2 во время разговора.</p>''')
 en_header = header
-for ru,en in [('Навигация','Navigation'),('Видео','Trailer'),('./#media','video/trailer.mp4'),('Галерея','Gallery'),
+for ru,en in [('Навигация','Navigation'),('Видео','Trailer'),('./#media','watch-trailer.html'),('Галерея','Gallery'),
               ('Лидеры','Rankings'),('Обновления','Updates (RU)'),('Установка','Install'),('./#install','#install'),
               ('Поддержать','Support'),('Открыть меню','Open menu'),('Официальный Telegram-канал Полярной ночи','Official Telegram channel')]:
     en_header = en_header.replace(ru,en)
@@ -256,7 +262,7 @@ write('en.html',f'''<!doctype html>
 <a href="./" lang="ru" hreflang="ru">На русском →</a>
 <h1>Polar Night</h1>
 <p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36 or Nissan 350Z. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
-<div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="video/trailer.mp4">Watch the trailer · 24 s</a></div>
+<div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="watch-trailer.html">Watch the trailer · 24 s</a></div>
 <img class="scene" src="img/aurora-small.webp" alt="Driving along a snowy road under the northern lights">
 <h2>Where to get Polar Night</h2>
 <p>Download the free launcher here on pollarnight.com or from <a href="https://polarnightgame.itch.io/polar-night">PolarNightGame on itch.io</a>. The game supports English and Russian. You can play solo or invite up to three friends.</p>
@@ -273,11 +279,39 @@ write('en.html',f'''<!doctype html>
 </body></html>
 ''')
 
+clips = [
+    ('trailer', 'Трейлер Polar Night', 24, 'Зимняя поездка по заснеженной трассе в «Полярной ночи». Посмотри, как выглядит дорога в свете фар и северного сияния.'),
+    ('drift', 'Ночной занос', 8, 'Короткий заезд по скользкой трассе в Polar Night. Посмотри, как машина уходит в занос на снегу.'),
+    ('wheel', 'За рулём', 6, 'Вид из салона в Polar Night. За лобовым стеклом тёмный лес, а свет фар выхватывает из темноты заснеженную дорогу.'),
+]
+video_entries = {}
 videos = []
-for slug,label,seconds in [('trailer','Трейлер игры',24),('drift','Ночной занос',8),('wheel','За рулём',6)]:
-    videos.append({'@context':'https://schema.org','@type':'VideoObject','name':'Полярная ночь · '+label,
-                   'thumbnailUrl':BASE+'img/'+slug+'.webp','contentUrl':BASE+'video/'+slug+'.mp4',
-                   'duration':f'PT{seconds}S','uploadDate':'2026-12-25T05:01:53+03:00'})
+for slug, label, seconds, desc in clips:
+    file = f'watch-{slug}.html'
+    video = {
+        '@context': 'https://schema.org', '@type': 'VideoObject',
+        '@id': BASE + file + '#video', 'url': BASE + file,
+        'mainEntityOfPage': BASE + file, 'name': 'Полярная ночь · ' + label,
+        'description': desc, 'thumbnailUrl': BASE + 'img/' + slug + '.webp',
+        'contentUrl': BASE + 'video/' + slug + '.mp4', 'duration': f'PT{seconds}S',
+        'uploadDate': '2026-12-25T05:01:53+03:00',
+    }
+    videos.append(video)
+    other = ''.join(f'<a href="watch-{key}.html">{escape(title)} · {length} с</a>'
+                    for key, title, length, _ in clips if key != slug)
+    player = f'''<video controls playsinline preload="metadata" width="720" height="1280"
+    style="display:block;width:auto;max-width:100%;height:68vh;height:clamp(220px,100svh - 265px,760px);aspect-ratio:9/16;object-fit:contain;margin:0 auto 20px;background:black;border-radius:14px"
+    aria-label="{escape(label)}" poster="{video['thumbnailUrl']}" src="{video['contentUrl']}"></video>
+<p>{escape(desc)}</p>
+<a href="{video['contentUrl']}">Открыть MP4 · {seconds} с ↗</a>
+<h2>Другие видео из игры</h2><div class="paths">{other}</div>'''
+    page(file, label, desc, player, video=video)
+    fields = {'thumbnail_loc':video['thumbnailUrl'], 'title':video['name'],
+              'description':desc, 'content_loc':video['contentUrl'], 'duration':seconds,
+              'publication_date':video['uploadDate']}
+    tags = ''.join(f'    <video:{key}>{escape(str(value))}</video:{key}>\n'
+                   for key,value in fields.items())
+    video_entries[file] = '<video:video>\n' + tags + '  </video:video>'
 home = insert(home,'videos','<script type="application/ld+json">'+json.dumps(videos,ensure_ascii=False)+'</script>')
 for name,html in [('index.html',home),('updates.html',archive)]:
     for key,val in [('version',rows[0]['version']),('launcher',sum(r['launcher'] for r in rows)),('count',len(rows))]:
@@ -286,6 +320,6 @@ for name,html in [('index.html',home),('updates.html',archive)]:
     for asset in ['releases.js','site.js','guide.css','analytics.js']:
         html = re.sub(re.escape(asset)+r'(\?v=\w+)?(?=")',versioned(asset),html)
     write(name,html)
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-      ''.join(f'  <url><loc>{BASE}{path}</loc></url>\n' for path in urls)+'</urlset>\n')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'+
+      ''.join(f'  <url><loc>{BASE}{path}</loc>{video_entries.get(path, "")}</url>\n' for path in urls)+'</urlset>\n')
 print(len(rows),'releases,',len(urls),'sitemap entries')

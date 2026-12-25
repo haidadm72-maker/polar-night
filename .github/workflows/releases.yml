@@ -33,7 +33,7 @@ jobs:
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/feed.json"
           python3 ../build_site.py "$RUNNER_TEMP/feed.json"
           before=$(git rev-parse HEAD)
-          git add -- download.html requirements.html mobile.html guide.html faq.html en.html index.html updates.html releases.js releases.json sitemap.xml online.html bmw-*.html nissan-350z.html 'v[0-9]*.html'
+          git add -- download.html requirements.html mobile.html guide.html faq.html en.html index.html updates.html releases.js releases.json sitemap.xml watch-*.html online.html bmw-*.html nissan-350z.html 'v[0-9]*.html'
           git diff --cached --check
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
