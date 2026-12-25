@@ -29,7 +29,7 @@
     const node = document.createElement('button');
     node.type = 'button';
     node.textContent = label;
-    node.style.cssText = 'font:inherit;cursor:pointer;background:transparent;color:var(--ice);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:6px 8px 0 0';
+    node.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;max-width:calc(100% - 8px);height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere;font:inherit;cursor:pointer;background:transparent;color:var(--ice);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:6px 8px 0 0';
     node.onclick = action;
     panel.append(node);
   }
