@@ -1,5 +1,7 @@
 # Полярная ночь · Polar Night
 
+[Скачать игру для Windows](https://haidadm72-maker.github.io/polar-night/) · [Обновления](https://haidadm72-maker.github.io/polar-night/updates.html) · [Telegram](https://t.me/polarnight96)
+
 Здесь лежат файлы для лаунчера игры, скачивать их руками не нужно.
 
 Files for the launcher of the game, nothing to download by hand.

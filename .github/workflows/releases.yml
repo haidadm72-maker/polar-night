@@ -1,0 +1,47 @@
+name: Publish public game releases
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: game-release-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: website
+      - name: Regenerate static pages and sitemap from public releases
+        working-directory: website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/feed.json"
+          python3 ../build_site.py "$RUNNER_TEMP/feed.json"
+          git add -- index.html updates.html releases.js releases.json sitemap.xml online.html bmw-*.html nissan-350z.html 'v[0-9]*.html'
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh public Polar Night release archive and sitemap'
+            git push origin HEAD:gh-pages
+          fi
+          sha=$(git rev-parse HEAD)
+          last=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')
+          if [[ "$last" != "$sha:built" && "$last" != "$sha:building" ]]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
