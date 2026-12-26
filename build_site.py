@@ -92,7 +92,8 @@ def page(file, title, desc, content, photo='', index=True, video=None):
 <meta property="og:description" content="{escape(desc[:170])}">
 <meta property="og:url" content="{BASE}{file}">
 <meta property="og:image" content="{BASE}{image}">
-<link rel="icon" href="img/flake.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
 <link rel="stylesheet" href="{versioned('style.css')}">
 <link rel="stylesheet" href="{versioned('guide.css')}">
 <script defer src="{versioned('analytics.js')}"></script>
@@ -251,7 +252,8 @@ write('en.html',f'''<!doctype html>
 <meta property="og:title" content="Polar Night — Official PC game">
 <meta property="og:image" content="{BASE}img/share.jpg">
 <meta property="og:url" content="{BASE}en.html">
-<link rel="icon" href="img/flake.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
 <link rel="stylesheet" href="{versioned('style.css')}">
 <link rel="stylesheet" href="{versioned('guide.css')}">
 <script defer src="{versioned('analytics.js')}"></script>
