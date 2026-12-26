@@ -190,7 +190,8 @@ faq = [
     ('Что нужно для запуска на ПК?', 'Нужны Windows 10 или 11, DirectX 12 и 5 ГБ свободного места. Для установки через лаунчер понадобится интернет.'),
     ('Сколько человек может ехать вместе?', 'До четырёх, включая ведущего. Создайте поездку и передайте друзьям код из шести знаков.'),
     ('Подойдёт ли руль с педалями?', 'Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.'),
-    ('Как обновить игру?', 'Закрой игру и заново запусти лаунчер. Скачивать блоки с GitHub вручную не нужно.')
+    ('Как обновить игру?', 'Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.'),
+    ('Почему при входе пишут про читы и нет кнопки «ОК»?', 'Это текст пользовательского соглашения. Само окно не означает, что тебя забанили. В лаунчере 23 кнопка «ОК» была невидимой. Обновись до версии 24, прочитай условия и нажми «ОК», если согласен. Вход продолжится через выбранный сервис.')
 ]
 answers = '\n'.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
 home = insert(home,'faq',f'<section class="wrap questions" id="faq"><h2>Частые вопросы</h2>\n{answers}\n</section>')
@@ -202,7 +203,9 @@ page('download.html','Скачать Polar Night бесплатно на ПК',
 <p>Кнопка ведёт в официальный репозиторий haidadm72-maker/polar-night на GitHub. У лаунчера нет цифровой подписи Windows. До запуска <a href="./#check">сверь SHA-256 с опубликованным значением</a>. Если хеш отличается или антивирус сообщает об угрозе, не запускай файл.</p>
 <h2>Установка и обновление</h2>
 <p>Выбери папку с 5 ГБ свободного места и нажми «Установить». Оставь подключение к интернету включённым до конца загрузки. Файлы .bin и .manifest лаунчер скачает сам.</p>
-<p>Если игра уже установлена, закрой её и запусти лаунчер снова. Номер релиза, где хранится установщик, может отличаться от текущей версии игры.</p>''')
+<p>Игра уже установлена? Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.</p>
+<h2>Как вернуть кнопку «ОК»</h2>
+<p>В лаунчере 24 исправили окно соглашения. Если обновление недоступно, скачай лаунчер по кнопке выше. Переустанавливать игру не нужно. Номер 2.39 относится к игре.</p>''')
 page('requirements.html','Системные требования Polar Night',
      'Что нужно для запуска «Полярной ночи» на ПК и где в Windows посмотреть версию DirectX, объём памяти и модель видеокарты.',
      '''<h2>Что нужно для установки</h2><p>Windows 10 или 11, DirectX 12, интернет и 5 ГБ свободного места на выбранном диске. Размер установщика меньше размера полной игры.</p>
@@ -221,7 +224,10 @@ page('mobile.html','Можно ли играть в Polar Night на телеф�
 <h2>Где узнать о мобильной версии</h2><p>Следи за <a href="https://t.me/polarnight96">официальным Telegram-каналом</a>. Здесь нет официальной ссылки на APK или приложение для iOS. Не устанавливай файлы от имени проекта из сторонних раздач.</p>''')
 page('faq.html','Помощь игрокам Polar Night',
      'Почему лаунчер и игра имеют разные версии, как проверить загрузку, подключиться к друзьям и настроить звук.',
-     '''<h2>Почему скачивается старый релиз?</h2><p>Номер в адресе на GitHub относится к лаунчеру. Запусти его для обновления и сравни версию установленной игры с <a href="updates.html">историей версий</a>.</p>
+     '''<h2>Почему при входе пишут про читы и нет кнопки «ОК»?</h2><p>Это предупреждение в соглашении. Само окно не означает бан. В лаунчере 24 вернули кнопку «ОК». Закрой игру и нажми «Проверить обновления» → «Обновить» или <a href="download.html">скачай новый лаунчер</a>. После обновления прочитай условия и нажми «ОК», если согласен.</p>
+<h2 id="live">Как считаются игроки онлайн?</h2><p>«Сейчас играют» показывает, сколько игроков с включённой статистикой запускали игру или были в ней за последние шесть минут. Открытый лаунчер сам по себе не учитывается.</p>
+<p>«Играют вместе» — оценка по последним событиям сервера поездок. Считаем участников комнат, где есть хотя бы два человека. Источники разные, поэтому складывать числа не нужно. Страница обновляет данные раз в минуту. Прочерк означает, что данных пока нет.</p>
+<h2>Почему скачивается старый релиз?</h2><p>Номер в адресе на GitHub относится к лаунчеру. Запусти его для обновления и сравни версию установленной игры с <a href="updates.html">историей версий</a>.</p>
 <h2>Нашёл копию игры со сбором денег. Это обязательно?</h2><p>Нет. Игра доступна бесплатно на <a href="download.html">официальной странице загрузки</a>. Для установки не нужно оплачивать публикацию игры в Steam.</p>
 <h2>Почему друг не может подключиться?</h2><p>Сравните версии игры, проверьте код из шести знаков и набор модов. В одной поездке помещаются четыре игрока вместе с ведущим. <a href="online.html">Инструкция для ведущего и гостей</a>.</p>
 <h2>Почему я слышу мотор, но не слышу друзей?</h2><p>Проверь громкость голосов в настройках «Онлайн» и устройство вывода в разделе «Звук». Попроси друга удерживать F2 во время разговора.</p>''')
@@ -271,7 +277,7 @@ write('en.html',f'''<!doctype html>
 <h2 id="install">Install on Windows</h2>
 <p>You need Windows 10 or 11, DirectX 12, an internet connection and 5 GB of free space. We recommend 16 GB of RAM and an NVIDIA RTX graphics card.</p>
 <p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
-<p>Choose a folder and click «Установить» (Install). Open the launcher again to get updates. You do not need a subscription, a GitHub account or a donation.</p>
+<p>Choose a folder and click «Установить» (Install). To update an existing installation, close the game and select “Check for updates” → “Update” in the launcher. Launcher 24 restores the missing “OK” button in the user agreement. The game version stays at 2.39. You do not need a subscription, a GitHub account or a donation.</p>
 <h2>Drive with friends</h2>
 <p>Use the same game version and car mods. The host creates a session and shares a six-character code with up to three friends. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
 <h2>Is there a mobile download?</h2>
@@ -319,7 +325,7 @@ for name,html in [('index.html',home),('updates.html',archive)]:
     for key,val in [('version',rows[0]['version']),('launcher',sum(r['launcher'] for r in rows)),('count',len(rows))]:
         html = re.sub(f'<strong data-{key}>[^<]*',f'<strong data-{key}>{val}',html)
     html = re.sub(r'<small data-status>[^<]*','<small data-status>Статистика GitHub',html)
-    for asset in ['releases.js','site.js','guide.css','analytics.js']:
+    for asset in ['releases.js','site.js','guide.css','analytics.js','style.css','live.js','leaders.js']:
         html = re.sub(re.escape(asset)+r'(\?v=\w+)?(?=")',versioned(asset),html)
     write(name,html)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'+
