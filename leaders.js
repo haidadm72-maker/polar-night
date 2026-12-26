@@ -21,8 +21,12 @@
       return li;
     });
   }
+  function advert(name) {
+    const compact = name.normalize('NFKC').toLowerCase().replace(/[\s\p{Cf}_*|]+/gu,'');
+    return /:\/\/|www\.|(?:t\.me|telegram\.me|telegram\.dog|discord\.gg|vk\.com|youtu\.be)(?:\/|$)|joinchat|debugteams-/u.test(compact);
+  }
   function show(box,list,format,empty) {
-    const clean = Array.isArray(list) ? list.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&Number.isFinite(r[1])).slice(0,50) : [];
+    const clean = Array.isArray(list) ? list.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&!advert(r[0])&&Number.isFinite(r[1])).slice(0,50) : [];
     const open = box.querySelector('details')?.open;
     if (!clean.length) {
       const p = document.createElement('p');
