@@ -62,7 +62,7 @@ async function publicReleases() {
 }
 async function startFeed() {
   try {
-    const local = await fetch('releases.json?v=adc7952892');
+    const local = await fetch('releases.json?v=62f70c591c');
     if (local.ok) renderReleases(await local.json(),false);
   } catch (error) { console.warn('Снимок релизов недоступен',error); }
   try { renderReleases(await publicReleases(),true); }
