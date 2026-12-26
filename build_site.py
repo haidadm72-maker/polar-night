@@ -169,6 +169,13 @@ links = ''.join(f'<a href="{slug}.html">{model}</a>' for slug,model,*_ in cars)
 for slug,model,theme,photo,first,heading,second in cars:
     page(slug+'.html',model+' · '+theme,first,
          f'<h2>{theme}</h2><p>{first}</p><h2>{heading}</h2><p>{second}</p><a href="online.html">Как поехать с друзьями →</a>',photo)
+page('midnight-pass.html','MIDNIGHT PASS · Гонка по японскому перевалу','Режим MIDNIGHT PASS в «Полярной ночи»: гонка по японскому горному перевалу на Mazda RX-7 и Nissan Skyline GT-R R33. Как начать, какие трассы и погода.',
+     '''<p>Дорога длиной 1,9 км идёт с горы вниз, на ней две шпильки. Выбери от одного до трёх соперников или езжай один.</p>
+<h2>Как начать</h2><p>Обнови игру до версии 2.43. В лаунчере включи «MIDNIGHT PASS» вверху окна и нажми «Играть» или выбери режим в главном меню игры.</p>
+<h2>Трасса и погода</h2><p>Зимний перевал готов. Летний ещё в разработке, но на нём уже можно ездить: ясно, туман, дождь или ливень. Время тоже на выбор: ночь, утро или день. Картинку можно сделать чистой или как с видеокассеты 90-х.</p>
+<h2>Машины</h2><p>Mazda RX-7 Spirit R и Nissan Skyline GT-R R33 с правым рулём и своими приборами. Остальные машины гаража тоже доступны, в этом режиме у них японские номера.</p>
+<img class="scene" src="img/pass-r33.webp" loading="lazy" alt="Nissan Skyline GT-R R33 на ночном перевале">
+<img class="scene" src="img/pass-cabin.webp" loading="lazy" alt="Салон Mazda RX-7 с правым рулём">''','pass-winter')
 page('online.html','Как играть с друзьями по сети','Мультиплеер «Полярной ночи» для четырёх игроков. Как создать поездку, подключиться по коду, включить голосовой чат и настроить столкновения.',
      '''<h2>1. Обновите игру</h2><p>Перезапустите лаунчер у каждого игрока. В одной поездке могут участвовать до четырёх человек. Если используете мод машины, установите один и тот же мод у всех.</p>
 <h2>2. Передайте код друзьям</h2><p>Ведущий создаёт поездку в главном меню и отправляет друзьям код из шести знаков. Остальные выбирают подключение по коду. Для закрытой поездки отправляйте код лично.</p>
@@ -181,7 +188,7 @@ help_nav = ''.join(f'<a href="{slug}.html">{label}</a>' for slug,label in help_l
 home = insert(home,'guide',f'''    <section class="wrap guide" id="garage">
       <h2>Гараж</h2>
       <p class="summary">Выбери машину и попробуй один из четырёх заездов. Для поездки по сети собери до четырёх игроков по коду.</p>
-      <div class="paths">{links}<a href="online.html">Как играть с друзьями →</a></div>
+      <div class="paths"><a href="midnight-pass.html">Режим MIDNIGHT PASS →</a>{links}<a href="online.html">Как играть с друзьями →</a></div>
       <h2>Об игре</h2><div class="paths">{help_nav}</div>
     </section>''')
 faq = [
@@ -191,7 +198,7 @@ faq = [
     ('Сколько человек может ехать вместе?', 'До четырёх, включая ведущего. Создайте поездку и передайте друзьям код из шести знаков.'),
     ('Подойдёт ли руль с педалями?', 'Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.'),
     ('Как обновить игру?', 'Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.'),
-    ('Почему при входе пишут про читы и нет кнопки «ОК»?', 'Это текст пользовательского соглашения. Само окно не означает, что тебя забанили. В лаунчере 23 кнопка «ОК» была невидимой. Обновись до версии 24, прочитай условия и нажми «ОК», если согласен. Вход продолжится через выбранный сервис.')
+    ('Почему при входе пишут про читы и нет кнопки «ОК»?', 'Это текст пользовательского соглашения. Само окно не означает, что тебя забанили. В лаунчере 23 кнопка «ОК» была невидимой. Обнови лаунчер, прочитай условия и нажми «ОК», если согласен. Вход продолжится через выбранный сервис.')
 ]
 answers = '\n'.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
 home = insert(home,'faq',f'<section class="wrap questions" id="faq"><h2>Частые вопросы</h2>\n{answers}\n</section>')
@@ -205,7 +212,7 @@ page('download.html','Скачать Polar Night бесплатно на ПК',
 <p>Выбери папку с 5 ГБ свободного места и нажми «Установить». Оставь подключение к интернету включённым до конца загрузки. Файлы .bin и .manifest лаунчер скачает сам.</p>
 <p>Игра уже установлена? Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.</p>
 <h2>Как вернуть кнопку «ОК»</h2>
-<p>В лаунчере 24 исправили окно соглашения. Если обновление недоступно, скачай лаунчер по кнопке выше. Переустанавливать игру не нужно. Номер 2.39 относится к игре.</p>''')
+<p>Кнопку вернули в лаунчере 24, в новом она тоже есть. Если обновление недоступно, скачай лаунчер по кнопке выше. Переустанавливать игру не нужно.</p>''')
 page('requirements.html','Системные требования Polar Night',
      'Что нужно для запуска «Полярной ночи» на ПК и где в Windows посмотреть версию DirectX, объём памяти и модель видеокарты.',
      '''<h2>Что нужно для установки</h2><p>Windows 10 или 11, DirectX 12, интернет и 5 ГБ свободного места на выбранном диске. Размер установщика меньше размера полной игры.</p>
@@ -269,7 +276,7 @@ write('en.html',f'''<!doctype html>
 <main class="wrap story">
 <a href="./" lang="ru" hreflang="ru">На русском →</a>
 <h1>Polar Night</h1>
-<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36 or Nissan 350Z. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
+<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36, M5 E39, 750i E38 or Nissan 350Z, or race a Mazda RX-7 or Skyline GT-R R33 down a Japanese mountain pass in the MIDNIGHT PASS mode. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
 <div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="watch-trailer.html">Watch the trailer · 24 s</a></div>
 <img class="scene" src="img/aurora-small.webp" alt="Driving along a snowy road under the northern lights">
 <h2>Where to get Polar Night</h2>
@@ -277,7 +284,7 @@ write('en.html',f'''<!doctype html>
 <h2 id="install">Install on Windows</h2>
 <p>You need Windows 10 or 11, DirectX 12, an internet connection and 5 GB of free space. We recommend 16 GB of RAM and an NVIDIA RTX graphics card.</p>
 <p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
-<p>Choose a folder and click «Установить» (Install). To update an existing installation, close the game and select “Check for updates” → “Update” in the launcher. Launcher 24 restores the missing “OK” button in the user agreement. The game version stays at 2.39. You do not need a subscription, a GitHub account or a donation.</p>
+<p>Choose a folder and click «Установить» (Install). To update an existing installation, close the game and select “Check for updates” → “Update” in the launcher. You do not need a subscription, a GitHub account or a donation.</p>
 <h2>Drive with friends</h2>
 <p>Use the same game version and car mods. The host creates a session and shares a six-character code with up to three friends. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
 <h2>Is there a mobile download?</h2>
