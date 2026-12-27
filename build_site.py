@@ -122,6 +122,8 @@ for i,r in enumerate(rows):
     size = f"Объём блоков игры в этом выпуске — {r['size']/1048576:.1f} МиБ." if r['size'] else ''
     file = f'v{v}.html'
     details = f'<p>{escape(desc)}</p>' if desc else ''
+    if Path(f'full/{v}.html').exists():
+        details = read(f'full/{v}.html')
     if v in news.get('sources',{}):
         post = int(news['sources'][v])
         details += f'<a href="https://t.me/polarnight96/{post}">Полный разбор в Telegram ↗</a>'
@@ -171,9 +173,9 @@ for slug,model,theme,photo,first,heading,second in cars:
          f'<h2>{theme}</h2><p>{first}</p><h2>{heading}</h2><p>{second}</p><a href="online.html">Как поехать с друзьями →</a>',photo)
 page('midnight-pass.html','MIDNIGHT PASS · Гонка по японскому перевалу','Режим MIDNIGHT PASS в «Полярной ночи»: гонка по японскому горному перевалу на Mazda RX-7 и Nissan Skyline GT-R R33. Как начать, какие трассы и погода.',
      '''<p>Дорога длиной 1,9 км идёт с горы вниз, на ней две шпильки. Выбери от одного до трёх соперников или езжай один.</p>
-<h2>Как начать</h2><p>Обнови игру до версии 2.43. В лаунчере включи «MIDNIGHT PASS» вверху окна и нажми «Играть» или выбери режим в главном меню игры.</p>
-<h2>Трасса и погода</h2><p>Зимний перевал готов. Летний ещё в разработке, но на нём уже можно ездить: ясно, туман, дождь или ливень. Время тоже на выбор: ночь, утро или день. Картинку можно сделать чистой или как с видеокассеты 90-х.</p>
-<h2>Машины</h2><p>Mazda RX-7 Spirit R и Nissan Skyline GT-R R33 с правым рулём и своими приборами. Остальные машины гаража тоже доступны, в этом режиме у них японские номера.</p>
+<h2>Как начать</h2><p>Обнови игру до версии 2.45. В лаунчере включи «MIDNIGHT PASS» вверху окна и нажми «Играть» или выбери режим в главном меню игры.</p>
+<h2>Трасса и погода</h2><p>Есть зимний и летний перевал. На летнем бывает ясно, туман, дождь или ливень. Можно выбрать гонку или бесконечную дорогу. Время тоже на выбор: ночь, утро или день. Картинку можно сделать чистой или как с видеокассеты 90-х.</p>
+<h2>Машины</h2><p>Mazda RX-7 и Miata, Nissan Skyline GT-R R32 и R33, 300ZX, Toyota Supra и AE86, у каждой свой салон и приборы. Остальные машины гаража тоже доступны, в этом режиме у них японские номера.</p>
 <img class="scene" src="img/pass-r33.webp" loading="lazy" alt="Nissan Skyline GT-R R33 на ночном перевале">
 <img class="scene" src="img/pass-cabin.webp" loading="lazy" alt="Салон Mazda RX-7 с правым рулём">''','pass-winter')
 page('online.html','Как играть с друзьями по сети','Мультиплеер «Полярной ночи» для четырёх игроков. Как создать поездку, подключиться по коду, включить голосовой чат и настроить столкновения.',
@@ -276,7 +278,7 @@ write('en.html',f'''<!doctype html>
 <main class="wrap story">
 <a href="./" lang="ru" hreflang="ru">На русском →</a>
 <h1>Polar Night</h1>
-<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36, M5 E39, 750i E38 or Nissan 350Z, or race a Mazda RX-7 or Skyline GT-R R33 down a Japanese mountain pass in the MIDNIGHT PASS mode. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
+<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36, M5 E39, 750i E38 or Nissan 350Z, a Mazda RX-7 or Miata, Skyline GT-R R32 or R33, 300ZX, Supra or AE86, and race down a Japanese mountain pass in the MIDNIGHT PASS mode. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
 <div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="watch-trailer.html">Watch the trailer · 24 s</a></div>
 <img class="scene" src="img/aurora-small.webp" alt="Driving along a snowy road under the northern lights">
 <h2>Where to get Polar Night</h2>
