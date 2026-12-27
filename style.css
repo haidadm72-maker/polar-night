@@ -302,3 +302,26 @@ nav .telegram{display:flex;align-items:center;gap:6px;color:var(--ice)}
 .stats .presence [data-ready]:before{box-shadow:0 0 12px currentColor}
 @media(max-width:1170px){.stats[data-live-stats]{grid-template-columns:repeat(3,1fr);gap:22px 14px}}
 @media(max-width:760px){.stats[data-live-stats]{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}.stats .feed small{font-size:11px}}
+
+/* MIDNIGHT PASS: the switch of the launcher, amber night, Clodik in his headband */
+.modeSwitch{display:inline-flex;gap:4px;padding:4px;margin:0 0 26px;border:1px solid var(--line);border-radius:999px;background:#0b1218b0;backdrop-filter:blur(8px)}
+.modeSwitch button{width:auto;height:auto;border:0;border-radius:999px;padding:10px 18px;background:none;color:var(--dim);font:650 12px/1 var(--display);letter-spacing:.02em;cursor:pointer;transition:background .25s,color .25s}
+.modeSwitch button[aria-pressed=true]{background:var(--ice);color:#0b1218}
+.modeSwitch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.passText{display:none}
+body.pass{--bg:#100c0e;--ice:#ffa93c;--dim:#cfc2ac;--line:#ffcf8a2b}
+body.pass .roadText{display:none}
+body.pass .passText{display:block}
+body.pass h1 .passText{display:inline}
+body.pass h1 em{color:#ee2a1e;font-style:italic}
+body.pass .hero:after{background:linear-gradient(0deg,var(--bg),transparent 24%,transparent 74%,#100c0ecc),linear-gradient(90deg,#100c0e 12%,#100c0ee8 24%,#100c0e80 42%,transparent 66%),repeating-linear-gradient(0deg,#0000 0 3px,#0000001f 3px 4px)}
+body.pass .primary{background:#ee2a1e;color:#fff}
+body.pass .scenes{display:none}
+body.pass .hero .cover{animation:passIn .7s ease-out}
+.kanji{display:none;position:absolute;right:5%;top:128px;writing-mode:vertical-rl;font:800 clamp(34px,4.4vw,72px)/1 "Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.12em;color:#f6e7c4;opacity:.2;pointer-events:none;z-index:-1}
+body.pass .kanji{display:block}
+@keyframes passIn{from{opacity:.2;transform:scale(1.04)}}
+@media(max-width:760px){.modeSwitch{display:flex;width:max-content;max-width:100%;margin:0 auto 20px}.modeSwitch button{padding:10px 13px;font-size:11px}body.pass .kanji{display:none}
+ body.pass .hero:after{background:linear-gradient(var(--bg),#100c0e90 25%,transparent 47%,transparent 64%,var(--bg))}}
+@media(prefers-reduced-motion:reduce){body.pass .hero .cover{animation:none}}
+.full{max-width:820px}.full h2{margin-top:38px}.full ul{margin:12px 0 0;padding:0;list-style:none}.full li{padding:9px 0 9px 20px;border-top:1px solid var(--line);position:relative;line-height:1.55}.full li:before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;background:var(--ice)}

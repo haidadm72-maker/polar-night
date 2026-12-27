@@ -22,9 +22,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=af6834be2c">
+  <link rel="stylesheet" href="style.css?v=2d661a1122">
   <script src="releases.js?v=f6750c2491" defer></script>
-  <script src="site.js?v=8abe3ecfb7" defer></script>
+  <script src="site.js?v=9ef850b5e3" defer></script>
   <script src="live.js?v=e03276958c" defer></script>
   <script src="leaders.js?v=14e0c9099d" defer></script>
   <script src="winter.js?v=aede3ca51c" defer></script>
@@ -105,19 +105,22 @@
     <section class="hero" id="game" aria-labelledby="title">
       <img class="cover" srcset="img/aurora-small.webp 1000w, img/aurora.webp 2400w" sizes="100vw" src="img/aurora.webp" fetchpriority="high" alt="BMW на зимней трассе под северным сиянием">
       <div class="wrap">
-        <div class="eyebrow"><span></span> Зимний автосимулятор</div>
-        <h1 id="title">Полярная <em>ночь</em></h1>
-        <p class="lead">За окном −34 °C. Впереди — ночная трасса. <br>Выезжай один или зови друзей в поездку.</p>
+        <div class="modeSwitch" role="group" aria-label="Режим"><button data-mode="road" aria-pressed="true">Полярная ночь</button><button data-mode="pass" aria-pressed="false">MIDNIGHT PASS</button></div>
+        <div class="eyebrow"><span></span> <b class="roadText" style="font-weight:inherit">Зимний автосимулятор</b><b class="passText" style="font-weight:inherit">Японский горный перевал</b></div>
+        <h1 id="title"><span class="roadText">Полярная <em>ночь</em></span><span class="passText">MIDNIGHT <em>PASS</em></span></h1>
+        <p class="lead roadText">За окном −34 °C. Впереди — ночная трасса. <br>Выезжай один или зови друзей в поездку.</p>
+        <p class="lead passText">Две шпильки, соперники или дорога без конца. <br>Лето или снег, ночь, дождь, туман. <a href="midnight-pass.html">Подробнее о режиме →</a></p>
+        <span class="kanji" lang="ja" aria-hidden="true">深夜の峠</span>
         <div class="actions">
           <div class="download">
           <canvas width="250" height="74" aria-hidden="true"></canvas>
           <button class="clod" aria-label="Клодик из лаунчера. Нажми для озвучки с нецензурной лексикой">
             <span role="status"></span>
           </button>
-          <a class="primary" href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.43/PolarNight-Launcher.exe"><svg aria-hidden="true"><use href="#down"/></svg>Скачать бесплатно</a></div>
+          <a class="primary" href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.45/PolarNight-Launcher.exe"><svg aria-hidden="true"><use href="#down"/></svg>Скачать бесплатно</a></div>
           <a class="watch" data-video="video/trailer.mp4" href="watch-trailer.html"><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
         </div>
-        <div class="meta"><a href="v2.43.html">Лаунчер 25</a> <span>·</span> Windows 10 / 11 <span>·</span> 45,9 МБ <span>·</span> <a href="#install">Как установить ↓</a> <span>·</span> <a lang="en" hreflang="en" href="en.html">English</a></div>
+        <div class="meta"><a href="v2.45.html">Лаунчер 26</a> <span>·</span> Windows 10 / 11 <span>·</span> 47,7 МБ <span>·</span> <a href="#install">Как установить ↓</a> <span>·</span> <a lang="en" hreflang="en" href="en.html">English</a></div>
         <a href="#check" class="verify">Файл без подписи Windows · Проверить SHA-256</a>
         <button class="clodMute" hidden>Отключить звук Клодика</button>
       </div>
@@ -160,6 +163,8 @@
         </div>
       </div>
       <div class="strip">
+        <a href="img/pass-summer.webp"><img loading="lazy" decoding="async" src="img/pass-summer.webp" alt="Mazda RX-7 на летнем перевале днём"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+        <a href="img/pass-drift.webp"><img loading="lazy" decoding="async" src="img/pass-drift.webp" alt="Занос на летнем перевале"><svg aria-hidden="true"><use href="#expand"/></svg></a>
         <a href="img/pass-winter.webp"><img loading="lazy" decoding="async" src="img/pass-winter.webp" alt="Mazda RX-7 на зимнем перевале, режим MIDNIGHT PASS"><svg aria-hidden="true"><use href="#expand"/></svg></a>
         <a href="img/pass-r33.webp"><img loading="lazy" decoding="async" src="img/pass-r33.webp" alt="Nissan Skyline GT-R R33 на ночном перевале"><svg aria-hidden="true"><use href="#expand"/></svg></a>
         <a href="img/pass-cabin.webp"><img loading="lazy" decoding="async" src="img/pass-cabin.webp" alt="Салон Mazda RX-7 с правым рулём"><svg aria-hidden="true"><use href="#expand"/></svg></a>
@@ -170,7 +175,7 @@
         <a href="img/coupe.webp"><img loading="lazy" src="img/coupe.webp" alt="Nissan 350Z под фонарём"><svg aria-hidden="true"><use href="#expand"/></svg></a>
         <a href="img/aurora.webp"><img loading="lazy" src="img/aurora.webp" alt="Северное сияние над трассой"><svg aria-hidden="true"><use href="#expand"/></svg></a>
       </div>
-      <p class="summary">«Полярная ночь» (Polar Night) — бесплатный зимний автосимулятор для ПК. Езди по заснеженной трассе в одиночку или с друзьями по сети. В гараже BMW E28, E34, E36, M5 E39, 750i E38 и Nissan 350Z, а в режиме MIDNIGHT PASS ещё Mazda RX-7 и Skyline GT-R R33. Смотри на дорогу из салона или веди машину с камерой сзади. Можно играть на клавиатуре или подключить руль с обратной связью.</p>
+      <p class="summary">«Полярная ночь» (Polar Night) — бесплатный зимний автосимулятор для ПК. Езди по заснеженной трассе в одиночку или с друзьями по сети. В гараже BMW E28, E34, E36, M5 E39, 750i E38 и Nissan 350Z, а ещё Mazda RX-7 и Miata, Skyline GT-R R32 и R33, 300ZX, Supra и AE86. Смотри на дорогу из салона или веди машину с камерой сзади. Можно играть на клавиатуре или подключить руль с обратной связью.</p>
     </section>
     <section class="wrap leaders" id="leaders" aria-labelledby="top" data-leaders>
       <div class="row"><h2 id="top">Таблица лидеров</h2><small data-leaders-status aria-live="polite">Загрузка…</small></div>
@@ -183,7 +188,7 @@
     <section class="wrap latest">
       <div class="row"><h2>Что нового</h2><a href="updates.html">Все обновления →</a></div>
       <div data-news><!--news-->
-<article><img src="img/aurora-small.webp" loading="lazy" alt=""><div><small>v2.45 · 27.12.2026</small><h3>Полярная ночь 2.45</h3><a href="v2.45.html">Подробнее о версии 2.45 →</a></div></article>
+<article><img src="img/2.45.webp" loading="lazy" alt=""><div><small>v2.45 · 27.12.2026</small><h3>Большое обновление</h3><p>Пять новых машин: Skyline R32, 300ZX, Supra, AE86 и Miata. Летний перевал MIDNIGHT PASS закончен, трасса может быть бесконечной. Новые меню, фары с настоящей глубиной, переезд с поездом, поездка вчетвером в одной машине. Игра берёт около 5 ГБ памяти, а лаунчер…</p><a href="v2.45.html">Подробнее о версии 2.45 →</a></div></article>
 <article><img src="img/aurora-small.webp" loading="lazy" alt=""><div><small>v2.44 · 27.12.2026</small><h3>Полярная ночь 2.44</h3><a href="v2.44.html">Подробнее о версии 2.44 →</a></div></article>
 <article><img src="img/2.43.webp" loading="lazy" alt=""><div><small>v2.43 · 26.12.2026</small><h3>MIDNIGHT PASS</h3><p>Новый режим: гонка по японскому горному перевалу, 1,9 км вниз и две шпильки. Зимний перевал готов, летний ещё в разработке, но прокатиться уже можно: ясно, туман, дождь и ливень, ночь, утро или день. В гараже режима Mazda RX-7 Spirit R и Nissan Skyline GT-R R3…</p><a href="v2.43.html">Подробнее о версии 2.43 →</a></div></article>
 <!--end-news--></div>
@@ -192,21 +197,21 @@
       <div>
         <h2 id="setup">Как установить</h2>
         <p>Windows 10 или 11, DirectX 12 и 5 ГБ свободного места. Рекомендуем 16 ГБ оперативной памяти и видеокарту NVIDIA RTX.</p>
-        <a class="source" href="https://github.com/haidadm72-maker/polar-night/releases/tag/v2.43">Открыть релиз на GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="source" href="https://github.com/haidadm72-maker/polar-night/releases/tag/v2.45">Открыть релиз на GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div>
         <ol>
-          <li><a href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.43/PolarNight-Launcher.exe">Скачай PolarNight-Launcher.exe</a><p>Для скачивания не нужны Telegram и аккаунт GitHub. Файлы .bin и .manifest вручную скачивать не нужно.</p></li>
+          <li><a href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.45/PolarNight-Launcher.exe">Скачай PolarNight-Launcher.exe</a><p>Для скачивания не нужны Telegram и аккаунт GitHub. Файлы .bin и .manifest вручную скачивать не нужно.</p></li>
           <li>Проверь файл и запусти лаунчер<p>Выбери папку и нажми «Установить». Лаунчер загрузит игру через интернет, понадобится около 1,9 ГБ трафика.</p></li>
           <li>Нажми «Играть»<p>Следующие обновления лаунчер загрузит сам.</p></li>
         </ol>
         <details id="check">
           <summary>Как проверить файл по SHA-256?</summary>
-          <p>Лаунчер 25 из релиза 2.43 без цифровой подписи Windows. Система может показать предупреждение о неизвестном издателе.</p>
+          <p>Лаунчер 26 из релиза 2.45 без цифровой подписи Windows. Система может показать предупреждение о неизвестном издателе.</p>
           <p>Открой PowerShell в папке со скачанным файлом и выполни команду</p>
           <code>Get-FileHash .\PolarNight-Launcher.exe -Algorithm SHA256</code>
           <p>Сравни поле Hash с этой суммой</p>
-          <code>0191A4A19272E98D3168016DF364B4AAABF43D0F3896A595F52B90092EF5AE42</code>
+          <code>E63BD7D1331E5B9AD5CD0B486BC7C1AACFF1B4F5141F19BC69452E06D72FE973</code>
           <p>Совпадение подтверждает, что это тот же файл, который мы выложили. Если значения отличаются или ты сомневаешься в источнике, не запускай файл.</p>
         </details>
       </div>
