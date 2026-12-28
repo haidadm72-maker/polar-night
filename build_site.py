@@ -69,9 +69,8 @@ footer = archive[archive.index('  <footer'):]
 def page(file, title, desc, content, photo='', index=True, video=None):
     pages.add(file)
     bottom = '<a href="guide.html">Первый заезд →</a>' if file == 'download.html' else '<a href="download.html">Скачать игру для Windows →</a>'
-    if index:
-        urls.append(file)
-    robots = '' if index else '<meta name="robots" content="noindex,follow">'
+    urls.append(file)   # every page may be found, the small old versions too (user, 28.12)
+    robots = ''
     picture = f'<img class="scene" src="img/{photo}.webp" alt="Кадр из игры «Полярная ночь»">' if photo else ''
     image = f'img/{photo}.webp' if photo else 'img/share.jpg'
     back = '<a href="./">← Полярная ночь</a>' if not video else ''
