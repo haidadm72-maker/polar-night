@@ -3,11 +3,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Системные требования Polar Night — Полярная ночь</title>
-<meta name="description" content="Что нужно для запуска «Полярной ночи» на ПК и где в Windows посмотреть версию DirectX, объём памяти и модель видеокарты.">
-
+<meta name="description" content="Минимальные, рекомендуемые и максимальные требования «Полярной ночи» для ПК: видеокарта, процессор, память, место на диске и частота кадров.">
+<style>
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 14px}
+.spec{border:1px solid var(--line);border-radius:16px;background:#101e29;padding:20px 18px}
+.story .spec h2,.story .spec h3{margin:0 0 6px;font:650 19px/1.3 var(--display);letter-spacing:-.035em}
+.spec dl{margin:14px 0 0}
+.spec dt{color:var(--dim);font-size:13px;margin-top:12px}
+.spec dd{margin:2px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.story .spec p{line-height:1.5;color:var(--dim)}
+.story .spec i{font-style:normal;font-size:12px;white-space:nowrap;color:#ffd28a;border:1px solid #ffd28a55;border-radius:6px;padding:0 5px}
+.story .specNotes{margin:0;padding-left:20px;max-width:72ch;color:#d5e2ea;line-height:1.7}
+.story .specNotes{list-style:disc}
+.story .specNotes li{display:list-item;margin:9px 0;padding:0;font-size:16px;font-weight:500;line-height:1.7}
+.story .specNotes li:before{content:none}
+@supports(grid-template-rows:subgrid){@media(min-width:901px){.spec,.spec dl{display:grid;grid-template-rows:subgrid}.spec{grid-row:span 11;row-gap:0}.spec dl{grid-row:span 9;row-gap:0}}}
+@media(max-width:900px){.specs{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://pollarnight.com/requirements.html", "inLanguage": "ru", "name": "Системные требования Polar Night", "mainEntity": {"@type": "VideoGame", "@id": "https://pollarnight.com/#game", "name": "Полярная ночь", "alternateName": "Polar Night", "url": "https://pollarnight.com/", "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "processorRequirements": "Минимум: AMD FX-8350 или Intel Core i7-3770 (оценка). Рекомендуется: AMD Ryzen 5 3600 или Intel Core i5-10400 (оценка)", "memoryRequirements": "Минимум 8 ГБ (оценка), рекомендуется 16 ГБ", "storageRequirements": "5 ГБ", "softwareRequirements": "Windows 10 (1809) или 11, 64 бита, DirectX 12. Видеокарта: минимум AMD Radeon RX 470 или NVIDIA GeForce GTX 1060 6 ГБ (оценка), рекомендуется NVIDIA GeForce RTX 3060 (оценка)"}}</script>
 <link rel="canonical" href="https://pollarnight.com/requirements.html">
 <meta property="og:title" content="Системные требования Polar Night — Полярная ночь">
-<meta property="og:description" content="Что нужно для запуска «Полярной ночи» на ПК и где в Windows посмотреть версию DirectX, объём памяти и модель видеокарты.">
+<meta property="og:description" content="Минимальные, рекомендуемые и максимальные требования «Полярной ночи» для ПК: видеокарта, процессор, память, место на диске и частота кадров.">
 <meta property="og:url" content="https://pollarnight.com/requirements.html">
 <meta property="og:image" content="https://pollarnight.com/img/share.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -15,7 +31,7 @@
 <link rel="stylesheet" href="style.css?v=2d661a1122">
 <link rel="stylesheet" href="guide.css?v=94796512a5">
 <script defer src="analytics.js?v=5befb96d8e"></script>
-<script defer src="releases.js?v=07c68453a2"></script>
+<script defer src="releases.js?v=32bd122028"></script>
 <script defer src="winter.js?v=aede3ca51c"></script>
 </head>
 <body>
@@ -50,10 +66,19 @@
 <a href="./">← Полярная ночь</a>
 <h1>Системные требования Polar Night</h1>
 
-<h2>Что нужно для установки</h2><p>Windows 10 или 11, DirectX 12, интернет и 5 ГБ свободного места на выбранном диске. Размер установщика меньше размера полной игры.</p>
-<h2>Как проверить свой компьютер</h2><p>Нажми Win + R, введи dxdiag и нажми Enter. На вкладке «Система» посмотри версию Windows, объём оперативной памяти и версию DirectX. На вкладке «Экран» найди модель видеокарты.</p>
-<p>Рекомендуем 16 ГБ оперативной памяти и видеокарту NVIDIA RTX. Это ориентир для выбора компьютера. Частота кадров зависит от разрешения, настроек и нагрузки на процессор.</p>
-<h2>Перед загрузкой</h2><p>В проводнике открой «Этот компьютер» и проверь остаток места именно на диске с папкой игры. Для управления можно использовать клавиатуру или руль с педалями.</p>
+<p>Требования для версии 2.46. <a href="en.html#requirements" lang="en" hreflang="en">In English →</a></p>
+<div class="specs"><section class="spec"><h2>Минимальные</h2><p>Игра идёт, картинка простая</p><dl><div><dt>Картинка</dt><dd>1920×1080, качество «Низкое», «Ускорение картинки» включено</dd></div><div><dt>Кадры в секунду</dt><dd>около 30–37. У игроков в среднем: RX 570 — 37, RX 470 — 29 на горном перевале (версия 2.43)</dd></div><div><dt>Windows</dt><dd>Windows 10 (версия 1809 или новее) или Windows 11, 64 бита</dd></div><div><dt>Процессор</dt><dd>AMD FX-8350 или Intel Core i7-3770 <i>оценка</i></dd></div><div><dt>Оперативная память</dt><dd>8 ГБ <i>оценка</i>, файл подкачки Windows на «Автоматически»</dd></div><div><dt>Видеокарта</dt><dd>AMD Radeon RX 470 или RX 570 8 ГБ, NVIDIA GeForce GTX 1060 6 ГБ <i>оценка</i></dd></div><div><dt>Драйвер</dt><dd>Свежий с сайта AMD или NVIDIA. С драйвером AMD 26.20 игра вылетает</dd></div><div><dt>Диск</dt><dd>5 ГБ свободно</dd></div><div><dt>Интернет</dt><dd>Для установки (около 2 ГБ), обновлений и входа в аккаунт</dd></div></dl></section><section class="spec"><h2>Рекомендуемые</h2><p>Для качества «Высокое» в 1080p</p><dl><div><dt>Картинка</dt><dd>1920×1080, качество «Высокое», на картах RTX с DLSS и трассировкой лучей</dd></div><div><dt>Кадры в секунду</dt><dd>60 и больше <i>оценка</i>. У игроков в среднем в 1080p: GTX 1070 Ti — 69 без трассировки, RTX 5060 Ti — 97</dd></div><div><dt>Windows</dt><dd>Windows 10 (22H2) или Windows 11, 64 бита</dd></div><div><dt>Процессор</dt><dd>AMD Ryzen 5 3600 или Intel Core i5-10400 <i>оценка</i></dd></div><div><dt>Оперативная память</dt><dd>16 ГБ. Сама игра берёт около 5 ГБ</dd></div><div><dt>Видеокарта</dt><dd>NVIDIA GeForce RTX 3060 <i>оценка</i> или AMD Radeon RX 6700 XT <i>оценка</i>, от 8 ГБ видеопамяти <i>оценка</i></dd></div><div><dt>Драйвер</dt><dd>Свежий с сайта NVIDIA или AMD</dd></div><div><dt>Диск</dt><dd>5 ГБ свободно, лучше на SSD</dd></div><div><dt>Интернет</dt><dd>То же и ещё поездки с друзьями</dd></div></dl></section><section class="spec"><h2>Максимальные</h2><p>Для качества «Ультра» в 4K</p><dl><div><dt>Картинка</dt><dd>3840×2160, «Ультра»: каждый луч света рассчитан, DLSS Ray Reconstruction</dd></div><div><dt>Кадры в секунду</dt><dd>около 60. Замер: 15,5 мс на кадр на RTX 4080 SUPER, версия 2.26</dd></div><div><dt>Windows</dt><dd>Windows 10 (22H2) или Windows 11, 64 бита</dd></div><div><dt>Процессор</dt><dd>AMD Ryzen 7 7800X3D или Intel Core i7-13700K <i>оценка</i>. Замер сделан на Ryzen 9 7950X3D</dd></div><div><dt>Оперативная память</dt><dd>16 ГБ <i>оценка</i>, с браузером и записью видео удобнее 32 ГБ <i>оценка</i></dd></div><div><dt>Видеокарта</dt><dd>NVIDIA GeForce RTX 4080 SUPER 16 ГБ. На AMD и Intel «Ультры» нет</dd></div><div><dt>Драйвер</dt><dd>NVIDIA 537.2 или новее</dd></div><div><dt>Диск</dt><dd>5 ГБ свободно, лучше на SSD</dd></div><div><dt>Интернет</dt><dd>То же и ещё поездки с друзьями</dd></div></dl></section></div>
+<p>Пометка «оценка» значит, что на таком железе мы игру не замеряли. Частоту кадров у игроков посчитали по журналам игры за всю поездку вместе с меню. Их настройки графики в журналах не указаны.</p>
+<h2>Для чего нужна карта RTX</h2><p>Для «Ультры» и DLSS. На остальных картах есть качество от «Низкого» до «Максимума» и своё ускорение картинки. Трассировка лучей на «Высоком» и «Максимуме» включается, если её поддерживает карта. «Ультру» на других картах RTX и в других разрешениях мы не замеряли.</p>
+<h2>Если видеокарта старая или слабая</h2><ul class="specNotes">
+<li>На картах без новых шейдеров игра сама включает упрощённый режим: качество «Низкое» или «Среднее», без трассировки лучей.</li>
+<li>4 ГБ видеопамяти хватает: на ноутбучной RTX 3050 с 4 ГБ игрок ездил 44 минуты. Лучше 6 ГБ и больше.</li>
+<li>Не рассчитывай на GeForce GT 1030, GT 520M, Radeon R7 240 и R7 350, а также на графику внутри процессора. По отчётам игроков, на них игра вылетала или оставалась на чёрном экране.</li>
+<li>На Intel Arc подтверждённых поездок пока нет.</li>
+<li>Если кадров мало, открой «Настройки» → «Графика», выбери качество «Низкое» и лес «Лёгкий».</li></ul>
+<h2>Диск и первый запуск</h2><p>Игра занимает около 2 ГБ. Ещё столько же нужно на время обновления, поэтому держи свободными 5 ГБ. Моды занимают место отдельно. SSD необязателен, но с ним загрузка быстрее. Первый запуск после установки или обновления может идти минуту-две: игра готовит шейдеры.</p>
+<h2>Руль и VR</h2><p>Хватит клавиатуры. Геймпад и руль с педалями можно подключить по желанию. Шлем VR тоже необязателен. Режим VR пробный, с видом из салона, на настоящем шлеме мы его ещё не проверяли.</p>
+<h2>Как проверить свой компьютер</h2><p>Нажми Win + R, введи dxdiag и нажми Enter. На вкладке «Система» посмотри версию Windows, процессор, объём оперативной памяти и версию DirectX. На вкладке «Экран» найди модель видеокарты, её память и версию драйвера. Свободное место покажет «Этот компьютер» в проводнике.</p>
 <div class="paths"><a href="download.html">Скачать игру для Windows →</a>
 <a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a></div>
 </main>
