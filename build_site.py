@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 
@@ -36,7 +36,7 @@ def load_releases(path):
         for r in batch:
             if r['draft'] or r['prerelease'] or not r['published_at']:
                 continue
-            if not re.fullmatch(r'v[0-9]+\.[0-9]+', r['tag_name']):
+            if not re.fullmatch(r'v[0-9]+(\.[0-9]+){1,2}', r['tag_name']):
                 continue
             v = r['tag_name'][1:]
             assets = {a['name']: a for a in r['assets']}
@@ -53,7 +53,7 @@ def load_releases(path):
 
 # System requirements, one source for requirements.html, en.html, index.html, the answers and the structured data.
 # '~' after a value: nobody measured it, shown as an estimate. The figures belong to SPEC_VERSION and are renewed by hand.
-SPEC_VERSION = '2.46'
+SPEC_VERSION = '2.48'
 SPEC_CSS = """<style>
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 14px}
 .spec{border:1px solid var(--line);border-radius:16px;background:#101e29;padding:20px 18px}
@@ -98,7 +98,7 @@ SPEC = {
             'Windows 10 (22H2) или Windows 11, 64 бита',
             'AMD Ryzen 7 7800X3D или Intel Core i7-13700K~. Замер сделан на Ryzen 9 7950X3D',
             '16 ГБ~, с браузером и записью видео удобнее 32 ГБ~',
-            'NVIDIA GeForce RTX 4080 SUPER 16 ГБ. На AMD и Intel «Ультры» нет',
+            'NVIDIA GeForce RTX 4080 SUPER 16 ГБ. На AMD и Intel «Ультра» пробная, нужна карта с трассировкой лучей',
             'NVIDIA 537.2 или новее',
             '5 ГБ свободно, лучше на SSD',
             'То же и ещё поездки с друзьями'])]),
@@ -129,7 +129,7 @@ SPEC = {
             'Windows 10 (22H2) or Windows 11, 64-bit',
             'AMD Ryzen 7 7800X3D or Intel Core i7-13700K~. Measured on a Ryzen 9 7950X3D',
             '16 GB~, 32 GB~ is more comfortable with a browser and video recording',
-            'NVIDIA GeForce RTX 4080 SUPER 16 GB. There is no Ultra on AMD and Intel',
+            'NVIDIA GeForce RTX 4080 SUPER 16 GB. On AMD and Intel Ultra is a trial and needs a card with ray tracing',
             'NVIDIA 537.2 or newer',
             '5 GB free, preferably on an SSD',
             'The same, plus trips with friends'])]),
@@ -224,7 +224,7 @@ def page(file, title, desc, content, photo='', index=True, video=None, head=''):
 
 for i,r in enumerate(rows):
     v = r['version']
-    date = datetime.fromisoformat(r['date'][:10]).strftime('%d.%m.%Y')
+    date = (datetime.fromisoformat(r['date'][:19]) + timedelta(hours=3)).strftime('%d.%m.%Y')
     photo = news['images'].get(v,'')
     title, desc = news['notes'].get(v, (f'Полярная ночь {v}', ''))
     if not desc and not r['body'].startswith('Файлы для лаунчера.'):
@@ -255,7 +255,7 @@ for i,r in enumerate(rows):
         compact.append(f'<article>{image}<div>{text}{link}</div></article>')
 
 for old in Path('.').glob('v*.html'):
-    if re.fullmatch(r'v[0-9]+\.[0-9]+\.html',old.name) and old.name not in pages and 'class="wrap story"' in read(old):
+    if re.fullmatch(r'v[0-9]+(\.[0-9]+){1,2}\.html',old.name) and old.name not in pages and 'class="wrap story"' in read(old):
         old.unlink()
 if len(cards)>6:
     cards.insert(6, f'<details><summary>Предыдущие версии ({len(cards)-6})</summary>')
@@ -283,31 +283,39 @@ for slug,model,theme,photo,first,heading,second in cars:
          f'<h2>{theme}</h2><p>{first}</p><h2>{heading}</h2><p>{second}</p><a href="online.html">Как поехать с друзьями →</a>',photo)
 page('midnight-pass.html','MIDNIGHT PASS · Гонка по японскому перевалу','Режим MIDNIGHT PASS в «Полярной ночи»: гонка по японскому горному перевалу на Mazda RX-7 и Nissan Skyline GT-R R33. Как начать, какие трассы и погода.',
      '''<p>Дорога длиной 1,9 км идёт с горы вниз, на ней две шпильки. Выбери от одного до трёх соперников или езжай один.</p>
-<h2>Как начать</h2><p>Обнови игру до версии 2.45. В лаунчере включи «MIDNIGHT PASS» вверху окна и нажми «Играть» или выбери режим в главном меню игры.</p>
+<h2>Как начать</h2><p>В лаунчере включи «MIDNIGHT PASS» вверху окна и нажми «Играть» или выбери режим в главном меню игры.</p>
 <h2>Трасса и погода</h2><p>Есть зимний и летний перевал. На летнем бывает ясно, туман, дождь или ливень. Можно выбрать гонку или бесконечную дорогу. Время тоже на выбор: ночь, утро или день. Картинку можно сделать чистой или как с видеокассеты 90-х.</p>
-<h2>Машины</h2><p>Mazda RX-7 и Miata, Nissan Skyline GT-R R32 и R33, 300ZX, Toyota Supra и AE86, у каждой свой салон и приборы. Остальные машины гаража тоже доступны, в этом режиме у них японские номера.</p>
+<h2>Машины</h2><p>Mazda RX-7 и Miata, Nissan Skyline GT-R R32 и R33, Silvia S14, 300ZX, Toyota Supra и AE86, у каждой свой салон и приборы. Остальные машины гаража тоже доступны, в этом режиме у них японские номера.</p>
+<h2>Дрифт</h2><p>На клавиатуре и геймпаде помощник держит угол весь поворот и сам переводит машину в занос в следующем. С настоящим рулём всё в твоих руках. <a href="watch-touge.html">Посмотреть занос на видео →</a></p>
+<img class="scene" src="img/s14.webp" loading="lazy" alt="Nissan Silvia S14 в заносе на летнем перевале">
 <img class="scene" src="img/pass-r33.webp" loading="lazy" alt="Nissan Skyline GT-R R33 на ночном перевале">
 <img class="scene" src="img/pass-cabin.webp" loading="lazy" alt="Салон Mazda RX-7 с правым рулём">''','pass-winter')
-page('online.html','Как играть с друзьями по сети','Мультиплеер «Полярной ночи» для четырёх игроков. Как создать поездку, подключиться по коду, включить голосовой чат и настроить столкновения.',
-     '''<h2>1. Обновите игру</h2><p>Перезапустите лаунчер у каждого игрока. В одной поездке могут участвовать до четырёх человек. Если используете мод машины, установите один и тот же мод у всех.</p>
+page('avalanche.html','Лавина · Режим для друзей','Режим «Лавина» в «Полярной ночи»: сзади идёт стена снега, а последний за рулём побеждает. Для поездки на 2–4 игроков.',
+     '''<p>Сзади идёт стена снега, валит лес и гасит фонари. Кого накрыло, садится пассажиром к тому, кто впереди. Последний за рулём побеждает.</p>
+<h2>Как начать</h2><p>Создай <a href="online.html">поездку с друзьями</a> на 2–4 игроков. Ведущий нажимает «Лавина» в меню поездки. У всех должна быть одна версия игры и машины, в которых хватит мест.</p>
+<h2>Что мешает</h2><p>Чем больше пассажиров, тем тяжелее машина. Дорогу сужает снег, на пути падают ели, а под конец приходят темнота и метель.</p>
+<img class="scene" src="img/driver.webp" loading="lazy" alt="Водитель в раллийном шлеме за рулём BMW">''','avalanche')
+page('online.html','Как играть с друзьями по сети','Мультиплеер «Полярной ночи» до десяти игроков. Как создать поездку, подключиться по коду, включить голосовой чат и настроить столкновения.',
+     '''<h2>1. Обновите игру</h2><p>Перезапустите лаунчер у каждого игрока. В одной поездке могут участвовать до десяти человек, и у всех должна быть одна версия игры. Если у друга мод, которого у тебя нет, ты увидишь похожую машину и пометку «(мод)».</p>
 <h2>2. Передайте код друзьям</h2><p>Ведущий создаёт поездку в главном меню и отправляет друзьям код из шести знаков. Остальные выбирают подключение по коду. Для закрытой поездки отправляйте код лично.</p>
 <h2>3. Настройте дорогу</h2><p>Ведущий может менять погоду, время суток и столкновения на ходу. Для совместного заезда со встречными автомобилями включите трафик. Машины в потоке общие для всех участников.</p>
-<h2>Как связаться и вернуться в колонну</h2><p>Удерживай F2 для голосового чата или нажми T, чтобы написать сообщение. Громкость голосов меняется в настройках «Онлайн». Если отстал, нажми F8. После обрыва связи игра пробует вернуться в ту же поездку автоматически.</p>''','2.37')
+<h2>Как связаться и вернуться в колонну</h2><p>Удерживай F2 для голосового чата или нажми T, чтобы написать сообщение. Громкость голосов меняется в настройках «Онлайн». Если отстал, нажми F8. После обрыва связи игра пробует вернуться в ту же поездку автоматически.</p>
+<h2>Режим для друзей</h2><p>В поездке на 2–4 игроков ведущий может запустить <a href="avalanche.html">«Лавину»</a>.</p>''','2.37')
 launcher = re.search(r'class="primary" href="(https://github[.]com/haidadm72-maker/polar-night/releases/download/[^"]+/PolarNight-Launcher[.]exe)"', home)[1]
 help_links = {"download": "Скачать игру", "requirements": "Системные требования", "guide": "Первый заезд",
               "mobile": "На телефоне", "faq": "Помощь", "en": "English"}
 help_nav = ''.join(f'<a href="{slug}.html">{label}</a>' for slug,label in help_links.items())
 home = insert(home,'guide',f'''    <section class="wrap guide" id="garage">
       <h2>Гараж</h2>
-      <p class="summary">Выбери машину и попробуй один из четырёх заездов. Для поездки по сети собери до четырёх игроков по коду.</p>
-      <div class="paths"><a href="midnight-pass.html">Режим MIDNIGHT PASS →</a>{links}<a href="online.html">Как играть с друзьями →</a></div>
+      <p class="summary">Выбери машину и попробуй один из четырёх заездов. Для поездки по сети собери до десяти игроков по коду.</p>
+      <div class="paths"><a href="midnight-pass.html">Режим MIDNIGHT PASS →</a><a href="avalanche.html">Режим «Лавина» →</a>{links}<a href="online.html">Как играть с друзьями →</a></div>
       <h2>Об игре</h2><div class="paths">{help_nav}</div>
     </section>''')
 faq = [
     ('Где скачать «Полярную ночь» бесплатно?', 'На этой странице нажми «Скачать бесплатно». Лаунчер установит игру и будет загружать обновления при запуске. Подписка для игры не нужна.'),
     ('Можно играть на телефоне?', 'Здесь доступна версия для ПК с Windows 10 или 11. Файл .exe не предназначен для Android и iPhone.'),
     ('Что нужно для запуска на ПК?', 'Минимум: 64-битная Windows 10 или 11, видеокарта с DirectX 12 уровня Radeon RX 470, 8 ГБ памяти (оценка) и 5 ГБ на диске. Для установки и входа нужен интернет. <a href="requirements.html">Минимальные, рекомендуемые и максимальные требования</a>.'),
-    ('Сколько человек может ехать вместе?', 'До четырёх, включая ведущего. Создайте поездку и передайте друзьям код из шести знаков.'),
+    ('Сколько человек может ехать вместе?', 'До десяти, включая ведущего. В режиме «Лавина» — от двух до четырёх. Создайте поездку и передайте друзьям код из шести знаков.'),
     ('Подойдёт ли руль с педалями?', 'Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.'),
     ('Как обновить игру?', 'Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.'),
     ('Почему при входе пишут про читы и нет кнопки «ОК»?', 'Это текст пользовательского соглашения. Само окно не означает, что тебя забанили. В лаунчере 23 кнопка «ОК» была невидимой. Обнови лаунчер, прочитай условия и нажми «ОК», если согласен. Вход продолжится через выбранный сервис.')
@@ -334,7 +342,7 @@ page('requirements.html','Системные требования Polar Night',
      f'''<p>Требования для версии {SPEC_VERSION}. <a href="en.html#requirements" lang="en" hreflang="en">In English →</a></p>
 {spec_table('ru')}
 <p>Пометка «оценка» значит, что на таком железе мы игру не замеряли. Частоту кадров у игроков посчитали по журналам игры за всю поездку вместе с меню. Их настройки графики в журналах не указаны.</p>
-<h2>Для чего нужна карта RTX</h2><p>Для «Ультры» и DLSS. На остальных картах есть качество от «Низкого» до «Максимума» и своё ускорение картинки. Трассировка лучей на «Высоком» и «Максимуме» включается, если её поддерживает карта. «Ультру» на других картах RTX и в других разрешениях мы не замеряли.</p>
+<h2>Для чего нужна карта RTX</h2><p>Для DLSS и проверенной «Ультры». На картах AMD и Intel с трассировкой лучей «Ультра» работает в пробном режиме. На остальных картах есть качество от «Низкого» до «Максимума» и своё ускорение картинки. Трассировка лучей на «Высоком» и «Максимуме» включается, если её поддерживает карта. «Ультру» на других картах RTX и в других разрешениях мы не замеряли.</p>
 <h2>Если видеокарта старая или слабая</h2><ul class="specNotes">
 <li>На картах без новых шейдеров игра сама включает упрощённый режим: качество «Низкое» или «Среднее», без трассировки лучей.</li>
 <li>4 ГБ видеопамяти хватает: на ноутбучной RTX 3050 с 4 ГБ игрок ездил 44 минуты. Лучше 6 ГБ и больше.</li>
@@ -363,12 +371,12 @@ page('faq.html','Помощь игрокам Polar Night',
 <p>«Играют вместе» — оценка по последним событиям сервера поездок. Считаем участников комнат, где есть хотя бы два человека. Источники разные, поэтому складывать числа не нужно. Страница обновляет данные раз в минуту. Прочерк означает, что данных пока нет.</p>
 <h2>Почему скачивается старый релиз?</h2><p>Номер в адресе на GitHub относится к лаунчеру. Запусти его для обновления и сравни версию установленной игры с <a href="updates.html">историей версий</a>.</p>
 <h2>Нашёл копию игры со сбором денег. Это обязательно?</h2><p>Нет. Игра доступна бесплатно на <a href="download.html">официальной странице загрузки</a>. Для установки не нужно оплачивать публикацию игры в Steam.</p>
-<h2>Почему друг не может подключиться?</h2><p>Сравните версии игры, проверьте код из шести знаков и набор модов. В одной поездке помещаются четыре игрока вместе с ведущим. <a href="online.html">Инструкция для ведущего и гостей</a>.</p>
+<h2>Почему друг не может подключиться?</h2><p>Сравните версии игры, проверьте код из шести знаков и набор модов. В одной поездке помещаются до десяти игроков вместе с ведущим. <a href="online.html">Инструкция для ведущего и гостей</a>.</p>
 <h2>Почему я слышу мотор, но не слышу друзей?</h2><p>Проверь громкость голосов в настройках «Онлайн» и устройство вывода в разделе «Звук». Попроси друга удерживать F2 во время разговора.</p>''')
 en_header = header
 for ru,en in [('Навигация','Navigation'),('Видео','Trailer'),('./#media','watch-trailer.html'),('Галерея','Gallery'),
               ('Лидеры','Rankings'),('Обновления','Updates (RU)'),('Установка','Install'),('./#install','#install'),
-              ('Поддержать','Support'),('Открыть меню','Open menu'),('Официальный Telegram-канал Полярной ночи','Official Telegram channel')]:
+              ('Поддержать','Support'),('Открыть меню','Open menu'),('Официальный Telegram-канал Полярной ночи','Official Telegram channel'),('TikTok Полярной ночи','Polar Night on TikTok')]:
     en_header = en_header.replace(ru,en)
 alternates = '\n'.join(line.strip() for line in home.splitlines() if 'rel="alternate" hreflang=' in line)
 urls.append('en.html')
@@ -376,7 +384,7 @@ urls.append('en.html')
 schema = json.loads(home.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
 schema.update(url=BASE+'en.html', inLanguage='en', name='Polar Night — Official Winter Driving Game for PC')
 schema['mainEntity'].update(name='Polar Night', alternateName='Полярная ночь', genre='Driving simulation',
-                            description='Drive through snowy forests in a free Windows driving simulator for one to four players.', **SPEC_DATA['en'])
+                            description='Drive through snowy forests in a free Windows driving simulator for one to ten players.', **SPEC_DATA['en'])
 
 write('en.html',f'''<!doctype html>
 <html lang="en"><head>
@@ -386,7 +394,7 @@ write('en.html',f'''<!doctype html>
 <meta property="og:site_name" content="Polar Night">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-<meta name="description" content="Download Polar Night from the official site. Drive through snowy forests alone or join up to three friends on a winter road under the northern lights.">
+<meta name="description" content="Download Polar Night from the official site. Drive through snowy forests alone or with up to nine friends on a winter road under the northern lights.">
 <link rel="canonical" href="{BASE}en.html">
 {alternates}
 <meta property="og:title" content="Polar Night — Official PC game">
@@ -404,11 +412,11 @@ write('en.html',f'''<!doctype html>
 <main class="wrap story">
 <a href="./" lang="ru" hreflang="ru">На русском →</a>
 <h1>Polar Night</h1>
-<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36, M5 E39, 750i E38 or Nissan 350Z, a Mazda RX-7 or Miata, Skyline GT-R R32 or R33, 300ZX, Supra or AE86, and race down a Japanese mountain pass in the MIDNIGHT PASS mode. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
+<p>Polar Night (Полярная ночь) is a free winter driving game for Windows. Follow the headlights down a snowy forest road in a BMW E28, E34, E36, M5 E39, 750i E38 or Nissan 350Z, a Mazda RX-7 or Miata, Skyline GT-R R32 or R33, Silvia S14, 300ZX, Supra or AE86, and race down a Japanese mountain pass in the MIDNIGHT PASS mode. Switch from the cockpit to a chase camera to see how close your wheels are to the snowbank.</p>
 <div class="paths"><a href="{launcher}">Download for Windows ↓</a><a href="watch-trailer.html">Watch the trailer · 24 s</a></div>
 <img class="scene" src="img/aurora-small.webp" alt="Driving along a snowy road under the northern lights">
 <h2>Where to get Polar Night</h2>
-<p>Download the free launcher here on pollarnight.com or from <a href="https://polarnightgame.itch.io/polar-night">PolarNightGame on itch.io</a>. The game supports English and Russian. You can play solo or invite up to three friends.</p>
+<p>Download the free launcher here on pollarnight.com or from <a href="https://polarnightgame.itch.io/polar-night">PolarNightGame on itch.io</a>. The game supports English and Russian. You can play solo or invite up to nine friends.</p>
 <h2 id="install">Install on Windows</h2>
 <p>You need 64-bit Windows 10 or 11, a DirectX 12 graphics card of the Radeon RX 470 class, 8 GB of RAM (estimate), 5 GB of free space and an internet connection. See the <a href="#requirements">full system requirements</a>.</p>
 <p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
@@ -418,22 +426,23 @@ write('en.html',f'''<!doctype html>
 {spec_table('en', 'h3')}
 <p>“Estimate” means that we have not measured the game on that hardware. Players’ frame rates are averages over a whole session, menus included, taken from the game’s logs. The logs do not state their graphics settings.</p>
 <ul class="specNotes">
-<li>You need an NVIDIA RTX card only for Ultra and DLSS. Other cards have the levels from Low to Maximum and the game’s own upscaling. Ray tracing in High and Maximum works if the card supports it. We have not measured Ultra on other RTX cards or at other resolutions.</li>
+<li>You need an NVIDIA RTX card only for DLSS and the tested Ultra. On AMD and Intel cards with ray tracing Ultra is a trial. Other cards have the levels from Low to Maximum and the game’s own upscaling. Ray tracing in High and Maximum works if the card supports it. We have not measured Ultra on other RTX cards or at other resolutions.</li>
 <li>On cards without the newer shaders the game switches to a simplified mode by itself: Low or Medium quality, no ray tracing.</li>
 <li>4 GB of video memory is enough: a player drove for 44 minutes on a laptop RTX 3050 with 4 GB. 6 GB or more is better.</li>
 <li>Do not count on a GeForce GT 1030, GT 520M, Radeon R7 240 or R7 350, or on graphics built into the processor. In players’ reports the game crashed or stayed on a black screen. There is no confirmed drive on Intel Arc yet.</li>
 <li>The game takes about 2 GB. An update needs the same again for a while, so keep 5 GB free. Mods take extra space. An SSD is optional but loads faster. The first start after an installation or update can take a minute or two while the game prepares its shaders.</li>
 <li>VR is optional. It is a trial version with the cockpit view, not yet tested on a real headset.</li></ul>
 <h2>Drive with friends</h2>
-<p>Use the same game version and car mods. The host creates a session and shares a six-character code with up to three friends. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
+<p>Use the same game version. The host creates a session and shares a six-character code with up to nine friends. In Avalanche, a mode for two to four players, a wall of snow chases you and the last one driving wins. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
 <h2>Is there a mobile download?</h2>
 <p>The download on this site is for Windows PCs. The installer cannot run on Android or iOS.</p>
 </main>
-<footer class="wrap"><span>Polar Night</span><a href="./">Русский</a><a href="https://t.me/polarnight96">Official Telegram</a></footer>
+<footer class="wrap"><span>Polar Night</span><a href="./">Русский</a><a href="https://t.me/polarnight96">Official Telegram</a><a href="https://www.tiktok.com/@pollarnight.com">TikTok</a></footer>
 </body></html>
 ''')
 
 clips = [
+    ('touge', 'Он не затормозил', 14, 'Mazda RX-7 идёт боком по ночному горному перевалу, а Nissan Skyline её догоняет. Всё снято в самой игре, режим MIDNIGHT PASS.'),
     ('trailer', 'Трейлер Polar Night', 24, 'Зимняя поездка по заснеженной трассе в «Полярной ночи». Посмотри, как выглядит дорога в свете фар и северного сияния.'),
     ('drift', 'Ночной занос', 8, 'Короткий заезд по скользкой трассе в Polar Night. Посмотри, как машина уходит в занос на снегу.'),
     ('wheel', 'За рулём', 6, 'Вид из салона в Polar Night. За лобовым стеклом тёмный лес, а свет фар выхватывает из темноты заснеженную дорогу.'),
@@ -448,7 +457,7 @@ for slug, label, seconds, desc in clips:
         'mainEntityOfPage': BASE + file, 'name': 'Полярная ночь · ' + label,
         'description': desc, 'thumbnailUrl': BASE + 'img/' + slug + '.webp',
         'contentUrl': BASE + 'video/' + slug + '.mp4', 'duration': f'PT{seconds}S',
-        'uploadDate': '2026-12-25T05:01:53+03:00',
+        'uploadDate': '2026-12-29T03:00:00+03:00' if slug == 'touge' else '2026-12-25T05:01:53+03:00',
     }
     videos.append(video)
     other = ''.join(f'<a href="watch-{key}.html">{escape(title)} · {length} с</a>'
