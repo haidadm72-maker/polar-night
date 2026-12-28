@@ -51,6 +51,108 @@ def load_releases(path):
     return sorted(rows, key=lambda r:r['date'], reverse=True)
 
 
+# System requirements, one source for requirements.html, en.html, index.html, the answers and the structured data.
+# '~' after a value: nobody measured it, shown as an estimate. The figures belong to SPEC_VERSION and are renewed by hand.
+SPEC_VERSION = '2.46'
+SPEC_CSS = """<style>
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 14px}
+.spec{border:1px solid var(--line);border-radius:16px;background:#101e29;padding:20px 18px}
+.story .spec h2,.story .spec h3{margin:0 0 6px;font:650 19px/1.3 var(--display);letter-spacing:-.035em}
+.spec dl{margin:14px 0 0}
+.spec dt{color:var(--dim);font-size:13px;margin-top:12px}
+.spec dd{margin:2px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.story .spec p{line-height:1.5;color:var(--dim)}
+.story .spec i{font-style:normal;font-size:12px;white-space:nowrap;color:#ffd28a;border:1px solid #ffd28a55;border-radius:6px;padding:0 5px}
+.story .specNotes{margin:0;padding-left:20px;max-width:72ch;color:#d5e2ea;line-height:1.7}
+.story .specNotes{list-style:disc}
+.story .specNotes li{display:list-item;margin:9px 0;padding:0;font-size:16px;font-weight:500;line-height:1.7}
+.story .specNotes li:before{content:none}
+@supports(grid-template-rows:subgrid){@media(min-width:901px){.spec,.spec dl{display:grid;grid-template-rows:subgrid}.spec{grid-row:span 11;row-gap:0}.spec dl{grid-row:span 9;row-gap:0}}}
+@media(max-width:900px){.specs{grid-template-columns:1fr}}
+</style>"""
+SPEC = {
+    'ru': dict(mark='оценка', rows=['Картинка', 'Кадры в секунду', 'Windows', 'Процессор', 'Оперативная память', 'Видеокарта', 'Драйвер', 'Диск', 'Интернет'], levels=[
+        ('Минимальные', 'Игра идёт, картинка простая', [
+            '1920×1080, качество «Низкое», «Ускорение картинки» включено',
+            'около 30–37. У игроков в среднем: RX 570 — 37, RX 470 — 29 на горном перевале (версия 2.43)',
+            'Windows 10 (версия 1809 или новее) или Windows 11, 64 бита',
+            'AMD FX-8350 или Intel Core i7-3770~',
+            '8 ГБ~, файл подкачки Windows на «Автоматически»',
+            'AMD Radeon RX 470 или RX 570 8 ГБ, NVIDIA GeForce GTX 1060 6 ГБ~',
+            'Свежий с сайта AMD или NVIDIA. С драйвером AMD 26.20 игра вылетает',
+            '5 ГБ свободно',
+            'Для установки (около 2 ГБ), обновлений и входа в аккаунт']),
+        ('Рекомендуемые', 'Для качества «Высокое» в 1080p', [
+            '1920×1080, качество «Высокое», на картах RTX с DLSS и трассировкой лучей',
+            '60 и больше~. У игроков в среднем в 1080p: GTX 1070 Ti — 69 без трассировки, RTX 5060 Ti — 97',
+            'Windows 10 (22H2) или Windows 11, 64 бита',
+            'AMD Ryzen 5 3600 или Intel Core i5-10400~',
+            '16 ГБ. Сама игра берёт около 5 ГБ',
+            'NVIDIA GeForce RTX 3060~ или AMD Radeon RX 6700 XT~, от 8 ГБ видеопамяти~',
+            'Свежий с сайта NVIDIA или AMD',
+            '5 ГБ свободно, лучше на SSD',
+            'То же и ещё поездки с друзьями']),
+        ('Максимальные', 'Для качества «Ультра» в 4K', [
+            '3840×2160, «Ультра»: каждый луч света рассчитан, DLSS Ray Reconstruction',
+            'около 60. Замер: 15,5 мс на кадр на RTX 4080 SUPER, версия 2.26',
+            'Windows 10 (22H2) или Windows 11, 64 бита',
+            'AMD Ryzen 7 7800X3D или Intel Core i7-13700K~. Замер сделан на Ryzen 9 7950X3D',
+            '16 ГБ~, с браузером и записью видео удобнее 32 ГБ~',
+            'NVIDIA GeForce RTX 4080 SUPER 16 ГБ. На AMD и Intel «Ультры» нет',
+            'NVIDIA 537.2 или новее',
+            '5 ГБ свободно, лучше на SSD',
+            'То же и ещё поездки с друзьями'])]),
+    'en': dict(mark='estimate', rows=['Picture', 'Frames per second', 'Windows', 'Processor', 'Memory (RAM)', 'Graphics card', 'Driver', 'Disk', 'Internet'], levels=[
+        ('Minimum', 'The game runs with a simple picture', [
+            '1920×1080, Low quality, upscaling on',
+            'about 30–37. Players’ averages: RX 570 — 37, RX 470 — 29 on the mountain pass (version 2.43)',
+            'Windows 10 (version 1809 or newer) or Windows 11, 64-bit',
+            'AMD FX-8350 or Intel Core i7-3770~',
+            '8 GB~, Windows page file set to automatic',
+            'AMD Radeon RX 470 or RX 570 8 GB, NVIDIA GeForce GTX 1060 6 GB~',
+            'A current one from AMD or NVIDIA. The game crashes with AMD driver 26.20',
+            '5 GB free',
+            'For the installation (about 2 GB), updates and signing in']),
+        ('Recommended', 'For High quality at 1080p', [
+            '1920×1080, High quality, with DLSS and ray tracing on RTX cards',
+            '60 or more~. Players’ averages at 1080p: GTX 1070 Ti — 69 without ray tracing, RTX 5060 Ti — 97',
+            'Windows 10 (22H2) or Windows 11, 64-bit',
+            'AMD Ryzen 5 3600 or Intel Core i5-10400~',
+            '16 GB. The game itself takes about 5 GB',
+            'NVIDIA GeForce RTX 3060~ or AMD Radeon RX 6700 XT~, 8 GB of video memory or more~',
+            'A current one from NVIDIA or AMD',
+            '5 GB free, preferably on an SSD',
+            'The same, plus trips with friends']),
+        ('Maximum', 'For Ultra quality at 4K', [
+            '3840×2160, Ultra: path tracing with DLSS Ray Reconstruction',
+            'about 60. Measured: 15.5 ms per frame on an RTX 4080 SUPER, version 2.26',
+            'Windows 10 (22H2) or Windows 11, 64-bit',
+            'AMD Ryzen 7 7800X3D or Intel Core i7-13700K~. Measured on a Ryzen 9 7950X3D',
+            '16 GB~, 32 GB~ is more comfortable with a browser and video recording',
+            'NVIDIA GeForce RTX 4080 SUPER 16 GB. There is no Ultra on AMD and Intel',
+            'NVIDIA 537.2 or newer',
+            '5 GB free, preferably on an SSD',
+            'The same, plus trips with friends'])]),
+}
+SPEC_DATA = {   # schema.org, the same figures as in the table
+    'ru': dict(processorRequirements='Минимум: AMD FX-8350 или Intel Core i7-3770 (оценка). Рекомендуется: AMD Ryzen 5 3600 или Intel Core i5-10400 (оценка)',
+               memoryRequirements='Минимум 8 ГБ (оценка), рекомендуется 16 ГБ', storageRequirements='5 ГБ',
+               softwareRequirements='Windows 10 (1809) или 11, 64 бита, DirectX 12. Видеокарта: минимум AMD Radeon RX 470 или NVIDIA GeForce GTX 1060 6 ГБ (оценка), рекомендуется NVIDIA GeForce RTX 3060 (оценка)'),
+    'en': dict(processorRequirements='Minimum: AMD FX-8350 or Intel Core i7-3770 (estimate). Recommended: AMD Ryzen 5 3600 or Intel Core i5-10400 (estimate)',
+               memoryRequirements='8 GB minimum (estimate), 16 GB recommended', storageRequirements='5 GB',
+               softwareRequirements='Windows 10 (1809) or 11, 64-bit, DirectX 12. Graphics card: AMD Radeon RX 470 or NVIDIA GeForce GTX 1060 6 GB minimum (estimate), NVIDIA GeForce RTX 3060 recommended (estimate)'),
+}
+
+
+def spec_table(lang, tag='h2'):
+    q = SPEC[lang]
+    mark = f' <i>{q["mark"]}</i>'
+    return '<div class="specs">' + ''.join(
+        f'<section class="spec"><{tag}>{name}</{tag}><p>{about}</p><dl>'
+        + ''.join(f'<div><dt>{key}</dt><dd>{re.sub(r"(?<=[0-9]) (?=ГБ|GB|мс|ms)", " ", escape(value)).replace("~", mark)}</dd></div>' for key,value in zip(q['rows'], values, strict=True))
+        + '</dl></section>' for name,about,values in q['levels']) + '</div>'
+
+
 rows = load_releases(sys.argv[1])
 news = json.loads(read('news.json'))
 snapshot = [{k:r[k] for k in ('version','date','launcher','block')} for r in rows]
@@ -58,6 +160,15 @@ write('releases.json', json.dumps(snapshot, separators=(',',':'))+'\n')
 js = re.sub(r'releases\.json\?v=\w+',versioned('releases.json'),read('releases.js'))
 write('releases.js',js)
 home, archive = read('index.html'), read('updates.html')
+for old,new in [   # written by hand in index.html, found again on every run
+        (r'(<h2 id="setup">[^<]*</h2>\s*<p>).*?(?=</p>)',
+         r'\g<1>Минимум: Windows 10 или 11, видеокарта уровня Radeon RX 470, 8 ГБ памяти (оценка) и 5 ГБ на диске. Для высокого качества советуем 16 ГБ памяти и GeForce RTX 3060 (оценка). <a href="requirements.html">Все требования</a>'),
+        (r'около [0-9,]+ ГБ трафика', 'около 2 ГБ трафика'),
+        (r'(<script type="application/ld\+json">\n)(\{.*?\})(?=\n  </script>)',
+         lambda m: m[1] + json.dumps((lambda d: d | {'mainEntity': d['mainEntity'] | SPEC_DATA['ru']})(json.loads(m[2])), ensure_ascii=False, indent=2))]:
+    home, found = re.subn(old, new, home, count=1, flags=re.S)
+    if not found:
+        print('::warning::requirements: a place in index.html was not found:', old[:40])
 urls = ['', 'updates.html']
 cards = []
 compact = []
@@ -66,7 +177,7 @@ header = archive[archive.index('<body>'):archive.index('  <main>')].replace(' ar
 footer = archive[archive.index('  <footer'):]
 
 
-def page(file, title, desc, content, photo='', index=True, video=None):
+def page(file, title, desc, content, photo='', index=True, video=None, head=''):
     pages.add(file)
     bottom = '<a href="guide.html">Первый заезд →</a>' if file == 'download.html' else '<a href="download.html">Скачать игру для Windows →</a>'
     urls.append(file)   # every page may be found, the small old versions too (user, 28.12)
@@ -85,7 +196,7 @@ def page(file, title, desc, content, photo='', index=True, video=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} — Полярная ночь</title>
 <meta name="description" content="{escape(desc[:170])}">
-{robots}{video_meta}
+{robots}{video_meta}{head}
 <link rel="canonical" href="{BASE}{file}">
 <meta property="og:title" content="{escape(title)} — Полярная ночь">
 <meta property="og:description" content="{escape(desc[:170])}">
@@ -195,7 +306,7 @@ home = insert(home,'guide',f'''    <section class="wrap guide" id="garage">
 faq = [
     ('Где скачать «Полярную ночь» бесплатно?', 'На этой странице нажми «Скачать бесплатно». Лаунчер установит игру и будет загружать обновления при запуске. Подписка для игры не нужна.'),
     ('Можно играть на телефоне?', 'Здесь доступна версия для ПК с Windows 10 или 11. Файл .exe не предназначен для Android и iPhone.'),
-    ('Что нужно для запуска на ПК?', 'Нужны Windows 10 или 11, DirectX 12 и 5 ГБ свободного места. Для установки через лаунчер понадобится интернет.'),
+    ('Что нужно для запуска на ПК?', 'Минимум: 64-битная Windows 10 или 11, видеокарта с DirectX 12 уровня Radeon RX 470, 8 ГБ памяти (оценка) и 5 ГБ на диске. Для установки и входа нужен интернет. <a href="requirements.html">Минимальные, рекомендуемые и максимальные требования</a>.'),
     ('Сколько человек может ехать вместе?', 'До четырёх, включая ведущего. Создайте поездку и передайте друзьям код из шести знаков.'),
     ('Подойдёт ли руль с педалями?', 'Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.'),
     ('Как обновить игру?', 'Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.'),
@@ -214,12 +325,26 @@ page('download.html','Скачать Polar Night бесплатно на ПК',
 <p>Игра уже установлена? Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.</p>
 <h2>Как вернуть кнопку «ОК»</h2>
 <p>Кнопку вернули в лаунчере 24, в новом она тоже есть. Если обновление недоступно, скачай лаунчер по кнопке выше. Переустанавливать игру не нужно.</p>''')
+game_ref = {'@context': 'https://schema.org', '@type': 'WebPage', 'url': BASE + 'requirements.html', 'inLanguage': 'ru',
+            'name': 'Системные требования Polar Night',
+            'mainEntity': {'@type': 'VideoGame', '@id': BASE + '#game', 'name': 'Полярная ночь', 'alternateName': 'Polar Night', 'url': BASE,
+                           'gamePlatform': 'PC', 'operatingSystem': 'Windows 10, Windows 11', 'applicationCategory': 'GameApplication', **SPEC_DATA['ru']}}
 page('requirements.html','Системные требования Polar Night',
-     'Что нужно для запуска «Полярной ночи» на ПК и где в Windows посмотреть версию DirectX, объём памяти и модель видеокарты.',
-     '''<h2>Что нужно для установки</h2><p>Windows 10 или 11, DirectX 12, интернет и 5 ГБ свободного места на выбранном диске. Размер установщика меньше размера полной игры.</p>
-<h2>Как проверить свой компьютер</h2><p>Нажми Win + R, введи dxdiag и нажми Enter. На вкладке «Система» посмотри версию Windows, объём оперативной памяти и версию DirectX. На вкладке «Экран» найди модель видеокарты.</p>
-<p>Рекомендуем 16 ГБ оперативной памяти и видеокарту NVIDIA RTX. Это ориентир для выбора компьютера. Частота кадров зависит от разрешения, настроек и нагрузки на процессор.</p>
-<h2>Перед загрузкой</h2><p>В проводнике открой «Этот компьютер» и проверь остаток места именно на диске с папкой игры. Для управления можно использовать клавиатуру или руль с педалями.</p>''')
+     'Минимальные, рекомендуемые и максимальные требования «Полярной ночи» для ПК: видеокарта, процессор, память, место на диске и частота кадров.',
+     f'''<p>Требования для версии {SPEC_VERSION}. <a href="en.html#requirements" lang="en" hreflang="en">In English →</a></p>
+{spec_table('ru')}
+<p>Пометка «оценка» значит, что на таком железе мы игру не замеряли. Частоту кадров у игроков посчитали по журналам игры за всю поездку вместе с меню. Их настройки графики в журналах не указаны.</p>
+<h2>Для чего нужна карта RTX</h2><p>Для «Ультры» и DLSS. На остальных картах есть качество от «Низкого» до «Максимума» и своё ускорение картинки. Трассировка лучей на «Высоком» и «Максимуме» включается, если её поддерживает карта. «Ультру» на других картах RTX и в других разрешениях мы не замеряли.</p>
+<h2>Если видеокарта старая или слабая</h2><ul class="specNotes">
+<li>На картах без новых шейдеров игра сама включает упрощённый режим: качество «Низкое» или «Среднее», без трассировки лучей.</li>
+<li>4 ГБ видеопамяти хватает: на ноутбучной RTX 3050 с 4 ГБ игрок ездил 44 минуты. Лучше 6 ГБ и больше.</li>
+<li>Не рассчитывай на GeForce GT 1030, GT 520M, Radeon R7 240 и R7 350, а также на графику внутри процессора. По отчётам игроков, на них игра вылетала или оставалась на чёрном экране.</li>
+<li>На Intel Arc подтверждённых поездок пока нет.</li>
+<li>Если кадров мало, открой «Настройки» → «Графика», выбери качество «Низкое» и лес «Лёгкий».</li></ul>
+<h2>Диск и первый запуск</h2><p>Игра занимает около 2 ГБ. Ещё столько же нужно на время обновления, поэтому держи свободными 5 ГБ. Моды занимают место отдельно. SSD необязателен, но с ним загрузка быстрее. Первый запуск после установки или обновления может идти минуту-две: игра готовит шейдеры.</p>
+<h2>Руль и VR</h2><p>Хватит клавиатуры. Геймпад и руль с педалями можно подключить по желанию. Шлем VR тоже необязателен. Режим VR пробный, с видом из салона, на настоящем шлеме мы его ещё не проверяли.</p>
+<h2>Как проверить свой компьютер</h2><p>Нажми Win + R, введи dxdiag и нажми Enter. На вкладке «Система» посмотри версию Windows, процессор, объём оперативной памяти и версию DirectX. На вкладке «Экран» найди модель видеокарты, её память и версию драйвера. Свободное место покажет «Этот компьютер» в проводнике.</p>''',
+     head=SPEC_CSS + '\n<script type="application/ld+json">' + json.dumps(game_ref, ensure_ascii=False) + '</script>')
 page('guide.html','Первый заезд в Polar Night',
      'Как начать поездку в «Полярной ночи», настроить управление и вернуться к друзьям на зимней трассе.',
      '''<h2>Сначала проверь управление</h2><p>Открой настройки управления и посмотри назначения газа, тормоза, ручника и смены камеры. Если играешь с рулём, проверь направление поворота и отклик обеих педалей до выезда.</p>
@@ -232,7 +357,8 @@ page('mobile.html','Можно ли играть в Polar Night на телеф�
 <h2>Где узнать о мобильной версии</h2><p>Следи за <a href="https://t.me/polarnight96">официальным Telegram-каналом</a>. Здесь нет официальной ссылки на APK или приложение для iOS. Не устанавливай файлы от имени проекта из сторонних раздач.</p>''')
 page('faq.html','Помощь игрокам Polar Night',
      'Почему лаунчер и игра имеют разные версии, как проверить загрузку, подключиться к друзьям и настроить звук.',
-     '''<h2>Почему при входе пишут про читы и нет кнопки «ОК»?</h2><p>Это предупреждение в соглашении. Само окно не означает бан. В лаунчере 24 вернули кнопку «ОК». Закрой игру и нажми «Проверить обновления» → «Обновить» или <a href="download.html">скачай новый лаунчер</a>. После обновления прочитай условия и нажми «ОК», если согласен.</p>
+     '''<h2>Потянет ли игру мой компьютер?</h2><p>Для низкого качества в 1080p нужна видеокарта уровня Radeon RX 470 и 8 ГБ памяти (оценка). Для высокого советуем 16 ГБ и GeForce RTX 3060 (оценка). Сравни свой компьютер с <a href="requirements.html">таблицей требований</a>.</p>
+<h2>Почему при входе пишут про читы и нет кнопки «ОК»?</h2><p>Это предупреждение в соглашении. Само окно не означает бан. В лаунчере 24 вернули кнопку «ОК». Закрой игру и нажми «Проверить обновления» → «Обновить» или <a href="download.html">скачай новый лаунчер</a>. После обновления прочитай условия и нажми «ОК», если согласен.</p>
 <h2 id="live">Как считаются игроки онлайн?</h2><p>«Сейчас играют» показывает, сколько игроков с включённой статистикой запускали игру или были в ней за последние шесть минут. Открытый лаунчер сам по себе не учитывается.</p>
 <p>«Играют вместе» — оценка по последним событиям сервера поездок. Считаем участников комнат, где есть хотя бы два человека. Источники разные, поэтому складывать числа не нужно. Страница обновляет данные раз в минуту. Прочерк означает, что данных пока нет.</p>
 <h2>Почему скачивается старый релиз?</h2><p>Номер в адресе на GitHub относится к лаунчеру. Запусти его для обновления и сравни версию установленной игры с <a href="updates.html">историей версий</a>.</p>
@@ -250,7 +376,7 @@ urls.append('en.html')
 schema = json.loads(home.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
 schema.update(url=BASE+'en.html', inLanguage='en', name='Polar Night — Official Winter Driving Game for PC')
 schema['mainEntity'].update(name='Polar Night', alternateName='Полярная ночь', genre='Driving simulation',
-                            description='Drive through snowy forests in a free Windows driving simulator for one to four players.')
+                            description='Drive through snowy forests in a free Windows driving simulator for one to four players.', **SPEC_DATA['en'])
 
 write('en.html',f'''<!doctype html>
 <html lang="en"><head>
@@ -272,6 +398,7 @@ write('en.html',f'''<!doctype html>
 <link rel="stylesheet" href="{versioned('guide.css')}">
 <script defer src="{versioned('analytics.js')}"></script>
 <script defer src="{versioned('releases.js')}"></script>
+{SPEC_CSS}
 </head>
 {en_header}
 <main class="wrap story">
@@ -283,9 +410,20 @@ write('en.html',f'''<!doctype html>
 <h2>Where to get Polar Night</h2>
 <p>Download the free launcher here on pollarnight.com or from <a href="https://polarnightgame.itch.io/polar-night">PolarNightGame on itch.io</a>. The game supports English and Russian. You can play solo or invite up to three friends.</p>
 <h2 id="install">Install on Windows</h2>
-<p>You need Windows 10 or 11, DirectX 12, an internet connection and 5 GB of free space. We recommend 16 GB of RAM and an NVIDIA RTX graphics card.</p>
+<p>You need 64-bit Windows 10 or 11, a DirectX 12 graphics card of the Radeon RX 470 class, 8 GB of RAM (estimate), 5 GB of free space and an internet connection. See the <a href="#requirements">full system requirements</a>.</p>
 <p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
 <p>Choose a folder and click «Установить» (Install). To update an existing installation, close the game and select “Check for updates” → “Update” in the launcher. You do not need a subscription, a GitHub account or a donation.</p>
+<h2 id="requirements">System requirements</h2>
+<p>For version {SPEC_VERSION}.</p>
+{spec_table('en', 'h3')}
+<p>“Estimate” means that we have not measured the game on that hardware. Players’ frame rates are averages over a whole session, menus included, taken from the game’s logs. The logs do not state their graphics settings.</p>
+<ul class="specNotes">
+<li>You need an NVIDIA RTX card only for Ultra and DLSS. Other cards have the levels from Low to Maximum and the game’s own upscaling. Ray tracing in High and Maximum works if the card supports it. We have not measured Ultra on other RTX cards or at other resolutions.</li>
+<li>On cards without the newer shaders the game switches to a simplified mode by itself: Low or Medium quality, no ray tracing.</li>
+<li>4 GB of video memory is enough: a player drove for 44 minutes on a laptop RTX 3050 with 4 GB. 6 GB or more is better.</li>
+<li>Do not count on a GeForce GT 1030, GT 520M, Radeon R7 240 or R7 350, or on graphics built into the processor. In players’ reports the game crashed or stayed on a black screen. There is no confirmed drive on Intel Arc yet.</li>
+<li>The game takes about 2 GB. An update needs the same again for a while, so keep 5 GB free. Mods take extra space. An SSD is optional but loads faster. The first start after an installation or update can take a minute or two while the game prepares its shaders.</li>
+<li>VR is optional. It is a trial version with the cockpit view, not yet tested on a real headset.</li></ul>
 <h2>Drive with friends</h2>
 <p>Use the same game version and car mods. The host creates a session and shares a six-character code with up to three friends. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
 <h2>Is there a mobile download?</h2>
