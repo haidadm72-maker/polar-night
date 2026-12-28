@@ -3,8 +3,10 @@
   <url><loc>https://pollarnight.com/</loc></url>
   <url><loc>https://pollarnight.com/updates.html</loc></url>
   <url><loc>https://pollarnight.com/v2.48.html</loc></url>
+  <url><loc>https://pollarnight.com/v2.47.1.html</loc></url>
   <url><loc>https://pollarnight.com/v2.47.html</loc></url>
   <url><loc>https://pollarnight.com/v2.46.html</loc></url>
+  <url><loc>https://pollarnight.com/v2.45.1.html</loc></url>
   <url><loc>https://pollarnight.com/v2.45.html</loc></url>
   <url><loc>https://pollarnight.com/v2.44.html</loc></url>
   <url><loc>https://pollarnight.com/v2.43.html</loc></url>
@@ -30,6 +32,7 @@
   <url><loc>https://pollarnight.com/bmw-e36.html</loc></url>
   <url><loc>https://pollarnight.com/nissan-350z.html</loc></url>
   <url><loc>https://pollarnight.com/midnight-pass.html</loc></url>
+  <url><loc>https://pollarnight.com/avalanche.html</loc></url>
   <url><loc>https://pollarnight.com/online.html</loc></url>
   <url><loc>https://pollarnight.com/download.html</loc></url>
   <url><loc>https://pollarnight.com/requirements.html</loc></url>
@@ -37,6 +40,14 @@
   <url><loc>https://pollarnight.com/mobile.html</loc></url>
   <url><loc>https://pollarnight.com/faq.html</loc></url>
   <url><loc>https://pollarnight.com/en.html</loc></url>
+  <url><loc>https://pollarnight.com/watch-touge.html</loc><video:video>
+    <video:thumbnail_loc>https://pollarnight.com/img/touge.webp</video:thumbnail_loc>
+    <video:title>Полярная ночь · Он не затормозил</video:title>
+    <video:description>Mazda RX-7 идёт боком по ночному горному перевалу, а Nissan Skyline её догоняет. Всё снято в самой игре, режим MIDNIGHT PASS.</video:description>
+    <video:content_loc>https://pollarnight.com/video/touge.mp4</video:content_loc>
+    <video:duration>14</video:duration>
+    <video:publication_date>2026-12-29T03:00:00+03:00</video:publication_date>
+  </video:video></url>
   <url><loc>https://pollarnight.com/watch-trailer.html</loc><video:video>
     <video:thumbnail_loc>https://pollarnight.com/img/trailer.webp</video:thumbnail_loc>
     <video:title>Полярная ночь · Трейлер Polar Night</video:title>

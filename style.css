@@ -325,3 +325,9 @@ body.pass .kanji{display:block}
  body.pass .hero:after{background:linear-gradient(var(--bg),#100c0e90 25%,transparent 47%,transparent 64%,var(--bg))}}
 @media(prefers-reduced-motion:reduce){body.pass .hero .cover{animation:none}}
 .full{max-width:820px}.full h2{margin-top:38px}.full ul{margin:12px 0 0;padding:0;list-style:none}.full li{padding:9px 0 9px 20px;border-top:1px solid var(--line);position:relative;line-height:1.55}.full li:before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;background:var(--ice)}
+.videos .more{color:var(--ice);font-weight:700}
+.clips{grid-template-columns:repeat(4,1fr)}
+.clips a{aspect-ratio:.95}
+@media(min-width:1081px) and (max-width:1420px){nav{gap:15px;font-size:13px}nav .support{padding:10px 12px}}
+@media(max-width:1000px) and (min-width:761px){.clips{grid-template-columns:repeat(2,1fr)}.clips a{aspect-ratio:1.6}}
+@media(max-width:760px){.videos .row{flex-wrap:wrap;gap:8px}.clips a{aspect-ratio:.85}}

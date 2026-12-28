@@ -51,7 +51,7 @@ async function publicReleases() {
     if (!response.ok) throw new Error('GitHub '+response.status);
     const list = await response.json();
     for (const r of list) {
-      if (r.draft || r.prerelease || !r.published_at || !/^v\d+\.\d+$/.test(r.tag_name)) continue;
+      if (r.draft || r.prerelease || !r.published_at || !/^v\d+\.\d+(\.\d+)?$/.test(r.tag_name)) continue;
       const version = r.tag_name.slice(1);
       const count = name => r.assets.find(a=>a.name===name)?.download_count;
       all.push({version,date:r.published_at,launcher:count('PolarNight-Launcher.exe') || 0,block:count('blocks-'+version+'-1.bin')});
@@ -62,7 +62,7 @@ async function publicReleases() {
 }
 async function startFeed() {
   try {
-    const local = await fetch('releases.json?v=ebf3ae5e46');
+    const local = await fetch('releases.json?v=79dd4e85ee');
     if (local.ok) renderReleases(await local.json(),false);
   } catch (error) { console.warn('Снимок релизов недоступен',error); }
   try { renderReleases(await publicReleases(),true); }
