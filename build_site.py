@@ -53,7 +53,7 @@ def load_releases(path):
 
 # System requirements, one source for requirements.html, en.html, index.html, the answers and the structured data.
 # '~' after a value: nobody measured it, shown as an estimate. The figures belong to SPEC_VERSION and are renewed by hand.
-SPEC_VERSION = '2.48'
+SPEC_VERSION = '2.48.1'
 SPEC_CSS = """<style>
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 14px}
 .spec{border:1px solid var(--line);border-radius:16px;background:#101e29;padding:20px 18px}
@@ -318,6 +318,7 @@ faq = [
     ('Сколько человек может ехать вместе?', 'До десяти, включая ведущего. В режиме «Лавина» — от двух до четырёх. Создайте поездку и передайте друзьям код из шести знаков.'),
     ('Подойдёт ли руль с педалями?', 'Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.'),
     ('Как обновить игру?', 'Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.'),
+    ('Windows удалила старый лаунчер. Что делать?', 'Скачай лаунчер 27 на этой странице и укажи прежнюю папку игры. Лаунчер 26 Windows блокирует. Новый не читает номера диска и материнской платы, и 29 декабря 2026 Microsoft проверила его и сняла блокировку. Отключать защиту и добавлять исключения не нужно. Если Windows ругается и на новый, обнови базы Защитника и скачай файл ещё раз.'),
     ('Почему при входе пишут про читы и нет кнопки «ОК»?', 'Это текст пользовательского соглашения. Само окно не означает, что тебя забанили. В лаунчере 23 кнопка «ОК» была невидимой. Обнови лаунчер, прочитай условия и нажми «ОК», если согласен. Вход продолжится через выбранный сервис.')
 ]
 answers = '\n'.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
@@ -327,7 +328,7 @@ page('download.html','Скачать Polar Night бесплатно на ПК',
      f'''<p>Для установки нужен один файл — PolarNight-Launcher.exe. Игра бесплатная. Регистрация на GitHub и подписка на канал не нужны.</p>
 <div class="paths"><a href="{launcher}">Скачать лаунчер для Windows ↓</a><a href="requirements.html">Проверить требования</a></div>
 <h2>Как проверить скачанный файл</h2>
-<p>Кнопка ведёт в официальный репозиторий haidadm72-maker/polar-night на GitHub. У лаунчера нет цифровой подписи Windows. До запуска <a href="./#check">сверь SHA-256 с опубликованным значением</a>. Если хеш отличается или антивирус сообщает об угрозе, не запускай файл.</p>
+<p>Кнопка ведёт в официальный репозиторий haidadm72-maker/polar-night на GitHub. Лаунчер 27 проверила Microsoft: 29 декабря 2026 блокировка снята. Цифровой подписи Windows у него пока нет. До запуска <a href="./#check">сверь SHA-256 с опубликованным значением</a>. Если хеш отличается или антивирус сообщает об угрозе, не запускай файл.</p>
 <h2>Установка и обновление</h2>
 <p>Выбери папку с 5 ГБ свободного места и нажми «Установить». Оставь подключение к интернету включённым до конца загрузки. Файлы .bin и .manifest лаунчер скачает сам.</p>
 <p>Игра уже установлена? Закрой игру и в лаунчере нажми «Проверить обновления» → «Обновить». Если кнопка не появилась, полностью закрой лаунчер и открой его снова.</p>
@@ -419,7 +420,7 @@ write('en.html',f'''<!doctype html>
 <p>Download the free launcher here on pollarnight.com or from <a href="https://polarnightgame.itch.io/polar-night">PolarNightGame on itch.io</a>. The game supports English and Russian. You can play solo or invite up to nine friends.</p>
 <h2 id="install">Install on Windows</h2>
 <p>You need 64-bit Windows 10 or 11, a DirectX 12 graphics card of the Radeon RX 470 class, 8 GB of RAM (estimate), 5 GB of free space and an internet connection. See the <a href="#requirements">full system requirements</a>.</p>
-<p>The launcher is unsigned. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
+<p>Microsoft analysed launcher 27 on 29 December 2026 and found that it does not meet its criteria for malware or unwanted applications. It is not signed yet. Compare its SHA-256 hash with the <a href="./#check">official checksum (Russian)</a>. If the hash differs or your antivirus detects a threat, do not run the file.</p>
 <p>Choose a folder and click «Установить» (Install). To update an existing installation, close the game and select “Check for updates” → “Update” in the launcher. You do not need a subscription, a GitHub account or a donation.</p>
 <h2 id="requirements">System requirements</h2>
 <p>For version {SPEC_VERSION}.</p>
