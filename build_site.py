@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -153,6 +153,22 @@ def spec_table(lang, tag='h2'):
         + '</dl></section>' for name,about,values in q['levels']) + '</div>'
 
 
+def sign(html):
+    html = html.split('<main', 1)[-1].split('</main>', 1)[0]
+    html = re.sub(r'<script\b.*?</script>|<strong data-\w+>.*?</strong>|<small data-status>.*?</small>|<div class="paths">.*?</div>', '', html, flags=re.S)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html)).strip()
+
+
+before = {p.name: sign(read(p)) for p in Path('.').glob('*.html')}
+dates = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', read('sitemap.xml')))
+
+
+def lastmod(path):
+    name = path or 'index.html'
+    day = (datetime.now(timezone.utc).strftime('%Y-%m-%d') if before.get(name) != sign(read(name)) else dates.get(BASE + path))
+    return f'<lastmod>{day}</lastmod>' if day else ''
+
+
 rows = load_releases(sys.argv[1])
 news = json.loads(read('news.json'))
 snapshot = [{k:r[k] for k in ('version','date','launcher','block')} for r in rows]
@@ -217,7 +233,7 @@ def page(file, title, desc, content, photo='', index=True, video=None, head=''):
 {picture}
 {content}
 <div class="paths">{bottom}
-<a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a></div>
+<a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a><a href="midnight-pass.html">MIDNIGHT PASS</a><a href="faq.html">Помощь</a><a href="mobile.html">На телефоне</a></div>
 </main>
 {footer}''')
 
@@ -273,7 +289,16 @@ for i, v in enumerate(versions):
 
 for old in Path('.').glob('v*.html'):
     if re.fullmatch(r'v[0-9]+(\.[0-9]+){1,2}\.html',old.name) and old.name not in pages and 'class="wrap story"' in read(old):
-        old.unlink()
+        # published once = stays for ever: only the link to the release that is gone is taken out
+        kept = re.sub(r'<a href="' + re.escape(GITHUB) + r'[^"]*">Открыть релиз[^<]*</a>', '<p>Архивная версия. Для игры используй актуальную сборку.</p>', read(old))
+        write(old, kept)
+        v = old.name[1:-5]
+        name = re.search(r'<h1>(.*?)</h1>', kept)[1]
+        at = sum(tuple(map(int, x.split('.'))) > tuple(map(int, v.split('.'))) for x in versions)
+        versions.insert(at, v)
+        cards.insert(at, f'<article id="v{v}"><div><small>v{v}</small><h3>{name}</h3><a href="{old.name}">Подробнее о версии {v} →</a></div></article>')
+        pages.add(old.name)
+        urls.append(old.name)
 if len(cards)>6:
     cards.insert(6, f'<details><summary>Предыдущие версии ({len(cards)-6})</summary>')
     cards.append('</details>')
@@ -297,7 +322,7 @@ cars = [
 links = ''.join(f'<a href="{slug}.html">{model}</a>' for slug,model,*_ in cars)
 for slug,model,theme,photo,first,heading,second in cars:
     page(slug+'.html',model+' · '+theme,first,
-         f'<h2>{theme}</h2><p>{first}</p><h2>{heading}</h2><p>{second}</p><a href="online.html">Как поехать с друзьями →</a>',photo)
+         f'<h2>{theme}</h2><p>{first}</p><h2>{heading}</h2><p>{second}</p><a href="online.html">Как поехать с друзьями →</a><h2>Другие машины</h2><div class="paths">{links}</div>',photo)
 page('midnight-pass.html','MIDNIGHT PASS · Гонка по японскому перевалу','Режим MIDNIGHT PASS в «Полярной ночи»: гонка по японскому горному перевалу на Mazda RX-7 и Nissan Skyline GT-R R33. Как начать, какие трассы и погода.',
      '''<p>Дорога длиной 1,9 км идёт с горы вниз, на ней две шпильки. Выбери от одного до трёх соперников или езжай один.</p>
 <h2>Как начать</h2><p>В лаунчере включи «MIDNIGHT PASS» вверху окна и нажми «Играть» или выбери режим в главном меню игры.</p>
@@ -502,5 +527,5 @@ for name,html in [('index.html',home),('updates.html',archive)]:
         html = re.sub(re.escape(asset)+r'(\?v=\w+)?(?=")',versioned(asset),html)
     write(name,html)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'+
-      ''.join(f'  <url><loc>{BASE}{path}</loc>{video_entries.get(path, "")}</url>\n' for path in urls)+'</urlset>\n')
+      ''.join(f'  <url><loc>{BASE}{path}</loc>{lastmod(path)}{video_entries.get(path, "")}</url>\n' for path in urls)+'</urlset>\n')
 print(len(rows),'releases,',len(urls),'sitemap entries')
