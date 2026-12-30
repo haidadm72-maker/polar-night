@@ -222,36 +222,53 @@ def page(file, title, desc, content, photo='', index=True, video=None, head=''):
 {footer}''')
 
 
-for i,r in enumerate(rows):
-    v = r['version']
-    date = (datetime.fromisoformat(r['date'][:19]) + timedelta(hours=3)).strftime('%d.%m.%Y')
+# Keep published changelogs independent of binary retention. Only the public
+# release feed supplies downloads, counters and the current launcher version.
+history = json.loads(read(Path(__file__).with_name('history.json')))
+public = {r['version']: r for r in rows}
+versions = sorted(public.keys() | history.keys(),
+                  key=lambda v: tuple(map(int, v.split('.'))), reverse=True)
+for i, v in enumerate(versions):
+    note = history.get(v)
+    r = public.get(v)
+    date = ((datetime.fromisoformat(r['date'][:19]) + timedelta(hours=3)).strftime('%d.%m.%Y')
+            if r else note['archive_date'])
     photo = news['images'].get(v,'')
     title, desc = news['notes'].get(v, (f'Полярная ночь {v}', ''))
-    if not desc and not r['body'].startswith('Файлы для лаунчера.'):
+    if note:
+        title = note['title']
+        desc = next(line for line in note['lines'] if not line.startswith('## '))
+    if r and not desc and not r['body'].startswith('Файлы для лаунчера.'):
         desc = r['body'][:2000]
-    size = f"Объём блоков игры в этом выпуске — {r['size']/1048576:.1f} МиБ." if r['size'] else ''
+    size = f"Объём блоков игры в этом выпуске — {r['size']/1048576:.1f} МиБ." if r and r['size'] else ''
     file = f'v{v}.html'
     details = f'<p>{escape(desc)}</p>' if desc else ''
+    if note:
+        details = ''.join(f'<h2>{escape(line[3:])}</h2>' if line.startswith('## ')
+                          else f'<p>{escape(line)}</p>' for line in note['lines'])
     if Path(f'full/{v}.html').exists():
         details = read(f'full/{v}.html')
     if v in news.get('sources',{}):
         post = int(news['sources'][v])
         details += f'<a href="https://t.me/polarnight96/{post}">Полный разбор в Telegram ↗</a>'
-    adjacent = ''.join(f'<a href="v{rows[j]["version"]}.html">{label} · {rows[j]["version"]}</a>'
-                       for j,label in [(i+1,'Раньше'),(i-1,'Позже')] if 0 <= j < len(rows))
-    page(file, f'Версия {v}' + (f' · {title}' if v in news['notes'] else ''),
+    release_link = (f'<a href="{GITHUB}{v}">Открыть релиз {v} на GitHub ↗</a>'
+                    if r else '<p>Архивная версия. Для игры используй актуальную сборку.</p>')
+    github_link = f' · <a href="{GITHUB}{v}">GitHub ↗</a>' if r else ''
+    adjacent = ''.join(f'<a href="v{versions[j]}.html">{label} · {versions[j]}</a>'
+                       for j,label in [(i+1,'Раньше'),(i-1,'Позже')] if 0 <= j < len(versions))
+    page(file, f'Версия {v}' + (f' · {title}' if note or v in news['notes'] else ''),
          desc or f'Полярная ночь {v} от {date}. {size}',
          f'''<small>Обновление от {date}</small>{details}
 <p>{size} Для установки актуальной версии перезапусти лаунчер. Скачивать блоки вручную не нужно.</p>
-<a href="{GITHUB}{v}">Открыть релиз {v} на GitHub ↗</a>
+{release_link}
 <div class="paths">{adjacent}</div>''',photo, bool(desc))
     image = f'<img src="img/{photo or "aurora-small"}.webp" loading="lazy" alt="">'
     text = f'<small>v{v} · {date}</small><h3>{escape(title)}</h3>'
     if desc:
         text += '<p>'+escape(desc[:260])+('…' if len(desc)>260 else '')+'</p>'
     link = f'<a href="{file}">Подробнее о версии {v} →</a>'
-    cards.append(f'<article id="v{v}">{image if photo else ""}<div>{text}{link} · <a href="{GITHUB}{v}">GitHub ↗</a></div></article>')
-    if i<3:
+    cards.append(f'<article id="v{v}">{image if photo else ""}<div>{text}{link}{github_link}</div></article>')
+    if r and r in rows[:3]:
         compact.append(f'<article>{image}<div>{text}{link}</div></article>')
 
 for old in Path('.').glob('v*.html'):
