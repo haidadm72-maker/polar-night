@@ -53,7 +53,7 @@ def load_releases(path):
 
 # System requirements, one source for requirements.html, en.html, index.html, the answers and the structured data.
 # '~' after a value: nobody measured it, shown as an estimate. The figures belong to SPEC_VERSION and are renewed by hand.
-SPEC_VERSION = '2.50'
+SPEC_VERSION = '2.51'
 SPEC_CSS = """<style>
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 14px}
 .spec{border:1px solid var(--line);border-radius:16px;background:#101e29;padding:20px 18px}
