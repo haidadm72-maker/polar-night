@@ -164,6 +164,8 @@ dates = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', read('s
 
 
 def lastmod(path):
+    if path == 'android/':
+        return ''  # Published independently, no inferred date from archive rebuilds.
     name = path or 'index.html'
     day = (datetime.now(timezone.utc).strftime('%Y-%m-%d') if before.get(name) != sign(read(name)) else dates.get(BASE + path))
     return f'<lastmod>{day}</lastmod>' if day else ''
@@ -186,6 +188,8 @@ for old,new in [   # written by hand in index.html, found again on every run
     if not found:
         print('::warning::requirements: a place in index.html was not found:', old[:40])
 urls = ['', 'updates.html']
+if Path('android/index.html').is_file():
+    urls.append('android/')
 cards = []
 compact = []
 pages = set()
@@ -405,7 +409,7 @@ page('mobile.html','Полярная ночь на телефоне',
      'Скачать альфа-версию для Android и узнать, как установить игру и войти через аккаунт ПК.',
      '''<div class="paths"><a href="android/">Скачать APK для Android · Альфа →</a></div>
 <p>Понадобятся Android 10 или новее, 64-битное устройство с Vulkan 1.1 и интернет для входа. Сборки для iPhone пока нет.</p>
-<h2>Если уже играешь на ПК</h2><p>Выбери тот же способ входа. Автоматический перенос пробега пока недоступен. Инструкция по установке и обновлению есть <a href="android/">на странице Android</a>.</p>''')
+<h2>Если уже играешь на ПК</h2><p>Выбери тот же способ входа. Официальный пробег и время онлайн загружаются автоматически. Для локальных данных доступен импорт файла с ПК. Инструкция по установке и обновлению есть <a href="android/">на странице Android</a>.</p>''')
 page('faq.html','Помощь игрокам Polar Night',
      'Почему лаунчер и игра имеют разные версии, как проверить загрузку, подключиться к друзьям и настроить звук.',
      '''<h2>Потянет ли игру мой компьютер?</h2><p>Для низкого качества в 1080p нужна видеокарта уровня Radeon RX 470 и 8 ГБ памяти (оценка). Для высокого советуем 16 ГБ и GeForce RTX 3060 (оценка). Сравни свой компьютер с <a href="requirements.html">таблицей требований</a>.</p>

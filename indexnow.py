@@ -16,7 +16,7 @@ def git(*args):
 
 def urls(xml):
     result = {item.text for item in ElementTree.fromstring(xml).findall(".//{*}loc")}
-    if not result or not all(re.fullmatch(r"https://pollarnight[.]com/(?:[a-z0-9.-]+[.]html)?", u) for u in result):
+    if not result or not all(re.fullmatch(r"https://pollarnight[.]com/(?:[a-z0-9.-]+[.]html|android/)?", u) for u in result):
         raise ValueError("Invalid sitemap URL")
     return result
 
@@ -32,7 +32,9 @@ def changed(ref):
     new = urls(Path("sitemap.xml").read_text(encoding="utf8"))
     changes = old ^ new
     for url in old & new:
-        name = url[len(BASE):] or "index.html"
+        name = url[len(BASE):]
+        if not name or name.endswith("/"):
+            name += "index.html"
         if content(git("show", ref + ":" + name)) != content(Path(name).read_text(encoding="utf8")):
             changes.add(url)
     return sorted(changes)
