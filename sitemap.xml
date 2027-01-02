@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://pollarnight.com/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://pollarnight.com/updates.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pollarnight.com/updates.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://pollarnight.com/android/</loc></url>
+  <url><loc>https://pollarnight.com/v2.52.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://pollarnight.com/v2.51.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pollarnight.com/v2.50.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pollarnight.com/v2.49.1.html</loc><lastmod>2026-12-30</lastmod></url>
