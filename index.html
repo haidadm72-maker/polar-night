@@ -5,15 +5,32 @@
   <script id="pn-platform">(() => {
   const url = new URL(location.href);
   const choice = url.searchParams.get('platform');
-  if (choice === 'pc' || url.hash) return;
-  const ua = navigator.userAgent || '';
-  const phone = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)
+  if (choice === 'android' && !url.hash) {
+    url.pathname = '/android/';
+    url.searchParams.delete('platform');
+    location.replace(url.href);
+    return;
+  }
+  const phone = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!phone && choice !== 'android') return;
-  url.pathname = '/android/';
-  url.searchParams.delete('platform');
-  location.replace(url.href);
+  if (!phone || choice === 'pc') return;
+  document.documentElement.classList.add('pn-phone');
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    try {
+      const res = await fetch('/android/latest.json', {cache:'no-store'});
+      if (!res.ok) return;
+      const m = await res.json();
+      const version = /^([0-9]+(?:[.][0-9]+){1,3})-debug$/.exec(m.versionName)?.[1];
+      if (!version || !/^[a-f0-9]{64}$/.test(m.sha256) || m.url !== 'https://github.com/haidadm72-maker/polar-night/releases/download/android-'+version+'/PolarNight-'+version+'-debug.apk') return;
+      document.getElementById('pn-apk').href = m.url;
+    } catch { /* The static Android guide remains available offline from the manifest. */ }
+  });
 })();</script>
+  <style>
+    html:not(.pn-phone) .pn-phone-only, .pn-phone .hero .actions .download,
+    .pn-phone .hero .meta:not(.pn-phone-only), .pn-phone .hero .verify, .pn-phone .hero .verify + br {display:none}
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polar Night (Полярная ночь) — официальный сайт игры для ПК</title>
   <meta name="description" content="Скачайте Polar Night («Полярная ночь») бесплатно. Зимний автосимулятор для Windows 10 и 11 с одиночными поездками и мультиплеером. Официальный лаунчер для ПК.">
@@ -137,6 +154,7 @@
         <p class="lead passText">Две шпильки, соперники или дорога без конца. <br>Лето или снег, ночь, дождь, туман. <a href="midnight-pass.html">Подробнее о режиме →</a></p>
         <span class="kanji" lang="ja" aria-hidden="true">深夜の峠</span>
         <div class="actions">
+          <a id="pn-apk" class="primary pn-phone-only" href="/android/"><svg aria-hidden="true"><use href="#down"/></svg>Скачать APK · Альфа</a>
           <div class="download">
           <canvas width="250" height="74" aria-hidden="true"></canvas>
           <button class="clod" aria-label="Клодик из лаунчера. Нажми для озвучки с нецензурной лексикой">
@@ -145,6 +163,7 @@
           <a class="primary" href="https://github.com/haidadm72-maker/polar-night/releases/download/v2.51/PolarNight-Launcher.exe"><svg aria-hidden="true"><use href="#down"/></svg>Скачать бесплатно</a></div>
           <a class="watch" data-video="video/trailer.mp4" href="watch-trailer.html"><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
         </div>
+        <div class="meta pn-phone-only"><a href="/android/">Android · Кадры и установка</a> <span>·</span> <a href="/?platform=pc">Версия для ПК</a></div>
         <div class="meta"><a href="v2.51.html">Лаунчер 27</a> <span>·</span> Windows 10 / 11 <span>·</span> 47,7 МБ <span>·</span> <a href="#install">Как установить ↓</a> <span>·</span> <a lang="en" hreflang="en" href="en.html">English</a></div>
         <a href="android/" class="verify" style="color:#ffb13f;font-weight:700">Скачать для Android · Альфа →</a> <br><a href="#check" class="verify">Файл без подписи Windows · Проверить SHA-256</a>
         <button class="clodMute" hidden>Отключить звук Клодика</button>
