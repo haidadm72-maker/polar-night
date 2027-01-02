@@ -233,7 +233,7 @@ def page(file, title, desc, content, photo='', index=True, video=None, head=''):
 {picture}
 {content}
 <div class="paths">{bottom}
-<a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a><a href="midnight-pass.html">MIDNIGHT PASS</a><a href="faq.html">Помощь</a><a href="mobile.html">На телефоне</a></div>
+<a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a><a href="midnight-pass.html">MIDNIGHT PASS</a><a href="faq.html">Помощь</a><a href="mobile.html">Android · Альфа</a></div>
 </main>
 {footer}''')
 
@@ -345,7 +345,7 @@ page('online.html','Как играть с друзьями по сети','Му
 <h2>Режим для друзей</h2><p>В поездке на 2–4 игроков ведущий может запустить <a href="avalanche.html">«Лавину»</a>.</p>''','2.37')
 launcher = re.search(r'class="primary" href="(https://github[.]com/haidadm72-maker/polar-night/releases/download/[^"]+/PolarNight-Launcher[.]exe)"', home)[1]
 help_links = {"download": "Скачать игру", "requirements": "Системные требования", "guide": "Первый заезд",
-              "mobile": "На телефоне", "faq": "Помощь", "en": "English"}
+              "mobile": "Android · Альфа", "faq": "Помощь", "en": "English"}
 help_nav = ''.join(f'<a href="{slug}.html">{label}</a>' for slug,label in help_links.items())
 home = insert(home,'guide',f'''    <section class="wrap guide" id="garage">
       <h2>Гараж</h2>
@@ -355,7 +355,7 @@ home = insert(home,'guide',f'''    <section class="wrap guide" id="garage">
     </section>''')
 faq = [
     ('Где скачать «Полярную ночь» бесплатно?', 'На этой странице нажми «Скачать бесплатно». Лаунчер установит игру и будет загружать обновления при запуске. Подписка для игры не нужна.'),
-    ('Можно играть на телефоне?', 'Здесь доступна версия для ПК с Windows 10 или 11. Файл .exe не предназначен для Android и iPhone.'),
+    ('Можно играть на телефоне?', 'Для Android доступна <a href="android/">альфа-версия в формате APK</a>. Версии для iPhone пока нет.'),
     ('Что нужно для запуска на ПК?', 'Минимум: 64-битная Windows 10 или 11, видеокарта с DirectX 12 уровня Radeon RX 470, 8 ГБ памяти (оценка) и 5 ГБ на диске. Для установки и входа нужен интернет. <a href="requirements.html">Минимальные, рекомендуемые и максимальные требования</a>.'),
     ('Сколько человек может ехать вместе?', 'До десяти, включая ведущего. В режиме «Лавина» — от двух до четырёх. Создайте поездку и передайте друзьям код из шести знаков.'),
     ('Подойдёт ли руль с педалями?', 'Игра поддерживает руль с обратной связью и клавиатуру. В настройках игры можно настроить руль и педали.'),
@@ -368,7 +368,7 @@ home = insert(home,'faq',f'<section class="wrap questions" id="faq"><h2>Част
 page('download.html','Скачать Polar Night бесплатно на ПК',
      'Официальный лаунчер «Полярной ночи» для Windows 10 и 11. Как проверить файл, установить игру и получить обновления.',
      f'''<p>Для установки нужен один файл — PolarNight-Launcher.exe. Игра бесплатная. Регистрация на GitHub и подписка на канал не нужны.</p>
-<div class="paths"><a href="{launcher}">Скачать лаунчер для Windows ↓</a><a href="requirements.html">Проверить требования</a></div>
+<div class="paths"><a href="{launcher}">Скачать лаунчер для Windows ↓</a><a href="requirements.html">Проверить требования</a><a href="android/">Android · Альфа</a></div>
 <h2>Как проверить скачанный файл</h2>
 <p>Кнопка ведёт в официальный репозиторий haidadm72-maker/polar-night на GitHub. Лаунчер 27 проверила Microsoft: 29 декабря 2026 блокировка снята. Цифровой подписи Windows у него пока нет. До запуска <a href="./#check">сверь SHA-256 с опубликованным значением</a>. Если хеш отличается или антивирус сообщает об угрозе, не запускай файл.</p>
 <h2>Установка и обновление</h2>
@@ -401,11 +401,11 @@ page('guide.html','Первый заезд в Polar Night',
      '''<h2>Сначала проверь управление</h2><p>Открой настройки управления и посмотри назначения газа, тормоза, ручника и смены камеры. Если играешь с рулём, проверь направление поворота и отклик обеих педалей до выезда.</p>
 <h2>Почувствуй сцепление</h2><p>Начни одиночную поездку на <a href="bmw-e36.html">BMW E36</a>. На прямом участке разгонись и плавно затормози. Запомни, сколько места заняла остановка. Перед следующим поворотом сбрось скорость заранее и добавляй газ, когда машина выровняется.</p>
 <h2>Как вернуться к друзьям</h2><p>В <a href="online.html">сетевой поездке</a> удерживай F2 для голосового чата или нажми T для сообщения. Если потерял колонну, нажми F8.</p>''','cabin')
-page('mobile.html','Можно ли играть в Polar Night на телефоне?',
-     'Чем версия «Полярной ночи» для Windows отличается от мобильного приложения и где следить за объявлениями для Android и iPhone.',
-     '''<p>На официальном сайте сейчас доступна версия для компьютера с Windows 10 или 11. Лаунчер .exe не устанавливается на Android и iPhone.</p>
-<h2>Если ты открыл сайт на телефоне</h2><p>Перешли себе ссылку <a href="download.html">pollarnight.com/download.html</a> и открой её на компьютере. На телефоне можно посмотреть <a href="watch-trailer.html">трейлер</a> и <a href="./#shots">кадры из игры</a>.</p>
-<h2>Где узнать о мобильной версии</h2><p>Следи за <a href="https://t.me/polarnight96">официальным Telegram-каналом</a>. Здесь нет официальной ссылки на APK или приложение для iOS. Не устанавливай файлы от имени проекта из сторонних раздач.</p>''')
+page('mobile.html','Полярная ночь на телефоне',
+     'Скачать альфа-версию для Android и узнать, как установить игру и войти через аккаунт ПК.',
+     '''<div class="paths"><a href="android/">Скачать APK для Android · Альфа →</a></div>
+<p>Понадобятся Android 10 или новее, 64-битное устройство с Vulkan 1.1 и интернет для входа. Сборки для iPhone пока нет.</p>
+<h2>Если уже играешь на ПК</h2><p>Выбери тот же способ входа. Автоматический перенос пробега пока недоступен. Инструкция по установке и обновлению есть <a href="android/">на странице Android</a>.</p>''')
 page('faq.html','Помощь игрокам Polar Night',
      'Почему лаунчер и игра имеют разные версии, как проверить загрузку, подключиться к друзьям и настроить звук.',
      '''<h2>Потянет ли игру мой компьютер?</h2><p>Для низкого качества в 1080p нужна видеокарта уровня Radeon RX 470 и 8 ГБ памяти (оценка). Для высокого советуем 16 ГБ и GeForce RTX 3060 (оценка). Сравни свой компьютер с <a href="requirements.html">таблицей требований</a>.</p>
@@ -478,7 +478,7 @@ write('en.html',f'''<!doctype html>
 <h2>Drive with friends</h2>
 <p>Use the same game version. The host creates a session and shares a six-character code with up to nine friends. In Avalanche, a mode for two to four players, a wall of snow chases you and the last one driving wins. Hold F2 to talk, press T to type or F8 to rejoin the group. The host can change the weather, time of day and collisions during the drive.</p>
 <h2>Is there a mobile download?</h2>
-<p>The download on this site is for Windows PCs. The installer cannot run on Android or iOS.</p>
+<p><a href="android/">Download the Android alpha (APK)</a>. An iOS version is not available.</p>
 </main>
 <footer class="wrap"><span>Polar Night</span><a href="./">Русский</a><a href="https://t.me/polarnight96">Official Telegram</a><a href="https://www.tiktok.com/@pollarnight.com">TikTok</a></footer>
 </body></html>
@@ -525,6 +525,8 @@ for name,html in [('index.html',home),('updates.html',archive)]:
     html = re.sub(r'<small data-status>[^<]*','<small data-status>Статистика GitHub',html)
     for asset in ['releases.js','site.js','guide.css','analytics.js','style.css','live.js','leaders.js']:
         html = re.sub(re.escape(asset)+r'(\?v=\w+)?(?=")',versioned(asset),html)
+    if name == 'index.html':
+        html = html.replace('href="mobile.html" class="verify"', 'href="android/" class="verify"')
     write(name,html)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'+
       ''.join(f'  <url><loc>{BASE}{path}</loc>{lastmod(path)}{video_entries.get(path, "")}</url>\n' for path in urls)+'</urlset>\n')
