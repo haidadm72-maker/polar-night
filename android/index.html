@@ -1,89 +1,69 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><base href="/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polar Night для Android — скачать APK · Альфа 0.28.1</title>
-<meta name="description" content="Официальная альфа-версия «Полярной ночи» для Android. Установка, вход через аккаунт ПК и обновления.">
-
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полярная ночь на Android — скачать APK | Polar Night</title>
+<meta name="description" content="Скачать официальную альфу Polar Night для Android. Зимняя трасса и Midnight Pass, кадры игры, требования, установка APK и перенос пробега с ПК.">
 <link rel="canonical" href="https://pollarnight.com/android/">
-<meta property="og:title" content="Polar Night для Android — скачать APK · Альфа 0.28.1">
-<meta property="og:description" content="Официальная альфа-версия «Полярной ночи» для Android. Установка, вход через аккаунт ПК и обновления.">
+<meta property="og:title" content="Полярная ночь · Android Альфа">
+<meta property="og:description" content="Зимняя трасса и горный серпантин на телефоне. Скачать APK, посмотреть кадры и открыть инструкцию.">
 <meta property="og:url" content="https://pollarnight.com/android/">
-<meta property="og:image" content="https://pollarnight.com/android/menu.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
-<link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
-<link rel="stylesheet" href="style.css?v=00f1674b07">
-<link rel="stylesheet" href="guide.css?v=94796512a5">
-<script defer src="analytics.js?v=5befb96d8e"></script>
-<script defer src="releases.js?v=0566cc8184"></script>
-<script defer src="winter.js?v=aede3ca51c"></script>
+<meta property="og:image" content="https://pollarnight.com/android/road.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080f18">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="drive.css">
+<script defer src="/analytics.js"></script>
+<script defer src="drive.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Polar Night — Полярная ночь","operatingSystem":"Android 10+","applicationCategory":"GameApplication","url":"https://pollarnight.com/android/","image":"https://pollarnight.com/android/road.png","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}</script>
 </head>
 <body>
-  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12.6C-1.6 6.8 6 0 11 5.4l1 1 1-1C18 0 25.6 6.8 20.3 12.6Z"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
-  </svg>
-  <div class="garland" aria-hidden="true" hidden><svg preserveAspectRatio="none"><path/></svg></div>
-  <canvas class="snowfall" aria-hidden="true" hidden></canvas>
-  <header class="wrap">
-    <a href="/?platform=pc" class="logo"><img src="img/flake.svg" width="35" height="35" alt="">Polar Night</a>
-    <button class="winterSwitch" aria-label="Снег и гирлянда" aria-pressed="true">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17L21 7M6 5l1 4-4 1M18 19l-1-4 4-1M6 19l1-4-4-1M18 5l-1 4 4 1"/></svg>
-    </button>
-    <nav aria-label="Навигация">
-      <a href="./#media">Видео</a>
-      <a href="./#shots">Галерея</a>
-      <a href="./#leaders">Лидеры</a>
-      <a class="updatesLink" href="updates.html">Обновления</a>
-      <a href="./#install">Установка</a>
-      <a class="telegram" href="https://t.me/polarnight96" target="_blank" rel="noopener noreferrer" aria-label="Официальный Telegram-канал Полярной ночи"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 11 22 3l-4 18-7-5 7-9-10 8z"/></svg>Telegram</a>
-      <a class="telegram tiktok" href="https://www.tiktok.com/@pollarnight.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok Полярной ночи"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.86-2.49V9.76a5.68 5.68 0 1 0 4.95 5.63V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>TikTok</a>
-      <a class="support" href="https://boosty.to/polarnight/donate"><svg aria-hidden="true"><use href="#heart"/></svg>Поддержать</a>
-    </nav>
-    <button class="burger" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
-  </header>
-
-<main class="wrap story">
-<a href="/?platform=pc">← Версия для ПК · Windows</a>
-<style>
-.story .apk{display:inline-flex;align-items:center;gap:12px;background:#ffab32;color:#111822;border:0;border-radius:6px;padding:16px 22px;font:bold 18px/1.3 system-ui;text-decoration:none}
-.story .apk:hover,.story .apk:focus-visible{background:#ffd180;color:#111822}
-.story .tag27{color:#ffb13f;letter-spacing:.13em;font:bold 14px system-ui;margin-top:25px}
-.story .game27{display:block;width:100%;height:auto;border-radius:10px;margin:28px 0}
-.story code{overflow-wrap:anywhere;white-space:normal}
-@media(max-width:640px){.story h1{font-size:clamp(30px,8.2vw,42px);line-height:1.04;margin:12px 0 18px}.story .apk{display:flex;justify-content:center;text-align:center;font-size:16px;padding:16px 8px}.story .tag27{margin:15px 0 0}.story .game27{margin:16px 0}.story #ios-info{font-size:15px;line-height:1.35}}
-</style>
-<p class="tag27">ANDROID · АЛЬФА 0.28.1</p>
-<h1>Полярная ночь на Android</h1>
-
-<p id="ios-info" hidden>На iPhone и iPad файлы APK не устанавливаются. Этот файл можно передать на Android.</p>
-<script>if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.getElementById('ios-info').hidden=false;</script>
-<a class="apk" href="https://github.com/haidadm72-maker/polar-night/releases/download/android-0.28.1/PolarNight-0.28.1-debug.apk">Скачать APK для Android · 207,3 МБ</a>
-<p>Android 10 или новее · 64 бита · Vulkan 1.1<br>Для входа нужны интернет и аккаунт игры. Версии для iPhone пока нет.</p>
-<img class="game27" src="android/menu.png" width="1280" height="720" alt="BMW E34 на ночной трассе в меню игры. Снимок с эмулятора Android версии 0.26">
-<p>Это альфа-версия. На некоторых устройствах возможны вылеты и ошибки графики.</p><h2>Как начать</h2>
-<ol><li>Открой APK на телефоне. Если Android запросит разрешение, разреши установку для приложения, которым открыл файл.</li>
-<li>Нажми «Войти» и выбери тот же способ входа, что на ПК. Подтверди вход в браузере. Если браузер остался открыт, вернись в игру.</li>
-<li>Дождись подготовки графики Vulkan и нажми «Поехать».</li></ol>
-<p><strong>Прогресс с ПК.</strong> Общий аккаунт работает. Игра получает официальный пробег и время онлайн с ПК. Для локальных данных доступен импорт.</p>
-<h2>Что изменилось в 0.28.1</h2>
-<p>На Adreno 610, 644 и 710 включается облегчённая зимняя графика. Она также доступна через ярлык «Совместимость». Если мир пропадал, проверь новый режим. В диагностике теперь видна точная версия игры.</p>
-<p>С 0.28.1 после обнаружения новой версии обновление обязательно. Появятся размер файла и список изменений. Выбери «Обновить» или «Выйти». Во время заезда окно не появится.</p>
-<h2>Статистика и прогресс</h2>
-<p>Добавили автоматическую загрузку официального пробега и времени онлайн с ПК. В настройках высокой графики появились отражения задних фонарей на укатанном снегу. Ускорили подготовку леса к отрисовке.</p>
-<p>Для статистики активности сервер сохраняет для каждого аккаунта версию игры и время последней активности. Счётчик учитывает игру на переднем плане за последние 6 минут.</p>
-<h2>Если виден только водитель или небо</h2>
-<p>Закрой игру, зажми её значок и выбери «Совместимость» (Safe mode). Если проблема повторяется, приложи модель телефона и отчёт из меню паузы. На некоторых устройствах причина ещё не установлена.</p>
-<h2>Как обновить игру</h2>
-<p>Установи APK поверх предыдущей версии, не удаляя игру. С версии 0.26 игра проверяет обновления при запуске. В 0.25 открой «Обновления» вручную. Установку подтверждаешь сам.</p>
-<p>Если пропали дорога или машина, пришли в <a href="https://t.me/polarnight96">сообщество игры</a> модель телефона, версию Android и скриншот диагностики из паузы.</p>
-<details><summary>Проверить файл · SHA-256</summary><p><code>2b8741d691f942780326e4af0d9ec1ba35e2a46578014bbbb4e54259b16f893e</code></p></details>
-<div class="paths"><a href="download.html">Скачать игру для Windows →</a>
-<a href="updates.html">История обновлений</a><a href="./#garage">Гараж</a><a href="midnight-pass.html">MIDNIGHT PASS</a><a href="faq.html">Помощь</a><a href="android/">Android · Альфа</a></div>
-</main>
-  <footer class="wrap"><span>Полярная ночь · По мотивам «−34°» от @mamon.xx</span><a href="https://t.me/polarnight96" target="_blank" rel="noopener noreferrer">Официальный Telegram · @polarnight96</a><a href="https://www.tiktok.com/@pollarnight.com" target="_blank" rel="noopener noreferrer">TikTok @pollarnight.com</a><a href="https://www.instagram.com/mol_sph/">Instagram @mol_sph</a><a href="sitemap.xml">Карта сайта</a></footer>
+<header><nav><a class="brand" href="/?platform=pc"><img src="/favicon.png" width="32" height="32" alt=""> POLAR NIGHT</a><a href="#shots">Кадры</a><a href="#install">Установка</a><a href="/?platform=pc">Версия для ПК ↗</a></nav></header>
+<main>
+<div class="hero"><section>
+<b>ANDROID　/　АЛЬФА <span id="version">0.28.1</span></b>
+<h1>Полярная<br>ночь</h1>
+<p>Дальний свет, снежная колея и редкие встречные фары. Выезжай на зимнюю трассу или проверь себя на поворотах Midnight Pass.</p>
+<p id="ios" hidden>На iPhone и iPad установить APK нельзя. Версии для iOS пока нет.</p>
+<a class="apk" href="https://github.com/haidadm72-maker/polar-night/releases/download/android-0.28.1/PolarNight-0.28.1-debug.apk">↓　Скачать APK　<span id="size">207,3 МБ</span></a>
+<a class="help" href="#install">Как установить →</a>
+<small>Бесплатно · Нужны интернет и вход в аккаунт игры</small>
+</section></div>
+<section class="spec"><div>Система<strong>Android 10+</strong></div><div>Процессор<strong>ARM 64 бита</strong></div><div>Графика<strong>Vulkan 1.1</strong></div></section>
+<section id="shots">
+<b>01　/　НА МАРШРУТЕ</b>
+<h2>Из-за руля и с дороги</h2>
+<p>На зимней трассе следи за топливом и встречным потоком. В Midnight Pass выбирай траекторию на горном серпантине. Переключай камеру и управляй машиной экранными кнопками.</p>
+<div class="grid">
+<a href="road.png"><img loading="lazy" src="road.png" alt="Зимняя дорога">Зимняя трасса</a>
+<a href="village.png"><img loading="lazy" src="village.png" alt="Дорога через посёлок">Посёлок</a>
+<a href="train.png"><img loading="lazy" src="train.png" alt="Железнодорожный переезд">Переезд</a>
+<a href="snow.png"><img loading="lazy" src="snow.png" alt="Снег на трассе">Метель</a>
+<a href="rain.png"><img loading="lazy" src="rain.png" alt="Ночной заезд под дождём">Midnight Pass</a>
+<a href="menu.png"><img loading="lazy" src="menu.png" alt="Главное меню на Android">Меню Android</a>
+</div>
+<small>Первые пять кадров сняты в тестовых сценах мобильного рендера Vulkan на ПК. Меню снято в эмуляторе Android. Качество на телефоне зависит от устройства и настроек.</small>
+</section>
+<section id="install">
+<b>02　/　ПЕРВЫЙ ЗАПУСК</b><h2>Как установить APK</h2>
+<ol>
+<li><strong>Скачай файл на телефон</strong>Открой загрузки браузера и нажми на PolarNight с расширением .apk. Если игра уже установлена, оставь её на телефоне, чтобы сохранить локальные данные.</li>
+<li><strong>Подтверди установку</strong>Если Android откроет настройки, разреши установку из этого источника для браузера или файлового менеджера. Вернись назад и нажми «Установить» или «Обновить». После установки разрешение можно отключить.</li>
+<li><strong>Войди в аккаунт</strong>Нажми «Войти». Если играл на ПК, используй тот же способ и тот же аккаунт. Подтверди вход в браузере. Если он остался на экране после подтверждения, вернись в игру.</li>
+<li><strong>Начни поездку</strong>Дождись подготовки графики Vulkan. Выбери машину в гараже, нажми «Поехать» и удерживай газ. Повороты управляются стрелками слева.</li>
+</ol></section>
+<section id="update"><b>03　/　ОБНОВЛЕНИЕ</b><h2>Что нового в <span id="release">0.28.1</span></h2>
+<p id="notes">Обновления теперь обязательны. Игра проверяет версию при запуске и в главном меню, не прерывая заезд. Облегчённая зимняя сцена для Adreno 610, 644, 710.</p>
+<p>С версии 0.28.1 при обнаружении новой сборки выбери «Обновить» или «Выйти». Установку подтверждаешь сам. В 0.26–0.28 проверка проходит при запуске, в 0.25 открой «Обновления» вручную.</p>
+<details><summary>Контрольная сумма APK · SHA-256</summary><code id="hash">2b8741d691f942780326e4af0d9ec1ba35e2a46578014bbbb4e54259b16f893e</code></details></section>
+<section id="faq"><b>04　/　ПОМОЩЬ</b><h2>Частые вопросы</h2>
+<details open><summary>Что переносится с ПК?</summary><p>По общему аккаунту игра получает официальный пробег и время онлайн. Для локальных данных используй импорт файла в разделе «Аккаунт». Полной синхронизации гаража, тюнинга и топлива пока нет.</p></details>
+<details><summary>Видны только небо и кнопки. Что делать?</summary><p>Закрой игру. Зажми значок на рабочем столе и выбери «Совместимость» (Safe mode). На Adreno 610, 644 и 710 облегчённая зимняя сцена включается автоматически. Альфа пока работает нестабильно на части устройств.</p></details>
+<details><summary>Как поднять FPS?</summary><p>В настройках графики выбери низкое качество и проверь частоту кадров в паузе. Если проблема осталась, пришли в <a href="https://t.me/polarnight96">сообщество игры</a> модель телефона, версию Android и снимок диагностики. Не публикуй данные входа.</p></details>
+<details><summary>Что учитывает счётчик онлайна?</summary><p>Для подсчёта активных игроков сервер сохраняет версию Android-игры и время последней активности аккаунта.</p></details>
+<details><summary>Можно ли играть на iPhone?</summary><p>Сейчас мобильная альфа доступна только для Android. На iOS установить APK нельзя.</p></details>
+</section></main>
+<footer><nav><a href="/?platform=pc">Polar Night для ПК</a><a href="/faq.html">Помощь</a><a href="https://t.me/polarnight96">Telegram ↗</a><a href="#">Наверх ↑</a></nav></footer>
+<dialog aria-label="Просмотр кадров"><form method="dialog"><button aria-label="Закрыть">×</button></form><img alt=""><div><button id="prev" aria-label="Предыдущий кадр">←</button><span></span><button id="next" aria-label="Следующий кадр">→</button></div></dialog>
 </body></html>
