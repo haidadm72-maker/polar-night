@@ -1,7 +1,9 @@
 {
-  "versionCode": 30,
-  "versionName": "0.28-debug",
-  "url": "https://github.com/haidadm72-maker/polar-night/releases/download/android-0.28/PolarNight-0.28-debug.apk",
-  "sha256": "7f39759da88d9fff086860768de2367b4b4422a0784d533404950cc436c36d5c",
-  "size": 207338282
+  "notesRu": "Обновления теперь обязательны. Игра проверяет версию при запуске и в главном меню, не прерывая заезд. Облегчённая зимняя сцена для Adreno 610, 644, 710.",
+  "notesEn": "Updates are now required. Version checks run on launch and in the main menu without interrupting a drive. Lightweight winter rendering for Adreno 610, 644, 710.",
+  "versionCode": 31,
+  "versionName": "0.28.1-debug",
+  "url": "https://github.com/haidadm72-maker/polar-night/releases/download/android-0.28.1/PolarNight-0.28.1-debug.apk",
+  "sha256": "2b8741d691f942780326e4af0d9ec1ba35e2a46578014bbbb4e54259b16f893e",
+  "size": 207346543
 }
