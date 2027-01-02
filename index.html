@@ -2,6 +2,18 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <script id="pn-platform">(() => {
+  const url = new URL(location.href);
+  const choice = url.searchParams.get('platform');
+  if (choice === 'pc' || url.hash) return;
+  const ua = navigator.userAgent || '';
+  const phone = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!phone && choice !== 'android') return;
+  url.pathname = '/android/';
+  url.searchParams.delete('platform');
+  location.replace(url.href);
+})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polar Night (Полярная ночь) — официальный сайт игры для ПК</title>
   <meta name="description" content="Скачайте Polar Night («Полярная ночь») бесплатно. Зимний автосимулятор для Windows 10 и 11 с одиночными поездками и мультиплеером. Официальный лаунчер для ПК.">

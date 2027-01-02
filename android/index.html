@@ -30,7 +30,7 @@
   <div class="garland" aria-hidden="true" hidden><svg preserveAspectRatio="none"><path/></svg></div>
   <canvas class="snowfall" aria-hidden="true" hidden></canvas>
   <header class="wrap">
-    <a href="./" class="logo"><img src="img/flake.svg" width="35" height="35" alt="">Polar Night</a>
+    <a href="/?platform=pc" class="logo"><img src="img/flake.svg" width="35" height="35" alt="">Polar Night</a>
     <button class="winterSwitch" aria-label="Снег и гирлянда" aria-pressed="true">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17L21 7M6 5l1 4-4 1M18 19l-1-4 4-1M6 19l1-4-4-1M18 5l-1 4 4 1"/></svg>
     </button>
@@ -48,25 +48,28 @@
   </header>
 
 <main class="wrap story">
-<a href="./">← Полярная ночь</a>
+<a href="/?platform=pc">← Версия для ПК · Windows</a>
 <style>
 .story .apk{display:inline-flex;align-items:center;gap:12px;background:#ffab32;color:#111822;border:0;border-radius:6px;padding:16px 22px;font:bold 18px/1.3 system-ui;text-decoration:none}
 .story .apk:hover,.story .apk:focus-visible{background:#ffd180;color:#111822}
 .story .tag27{color:#ffb13f;letter-spacing:.13em;font:bold 14px system-ui;margin-top:25px}
 .story .game27{display:block;width:100%;height:auto;border-radius:10px;margin:28px 0}
 .story code{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:640px){.story h1{font-size:clamp(30px,8.2vw,42px);line-height:1.04;margin:12px 0 18px}.story .apk{display:flex;justify-content:center;text-align:center;font-size:16px;padding:16px 8px}.story .tag27{margin:15px 0 0}.story .game27{margin:16px 0}.story #ios-info{font-size:15px;line-height:1.35}}
 </style>
 <p class="tag27">ANDROID · АЛЬФА 0.27</p>
 <h1>Полярная ночь на Android</h1>
-<p>Зимняя трасса, северное сияние и гараж в телефоне. Это ранняя версия игры. На некоторых устройствах возможны вылеты и ошибки графики.</p>
-<a class="apk" href="https://github.com/haidadm72-maker/polar-night/releases/download/android-0.27/PolarNight-0.27-debug.apk">Скачать APK · 207,3 МБ</a>
+
+<p id="ios-info" hidden>На iPhone и iPad файлы APK не устанавливаются. Этот файл можно передать на Android.</p>
+<script>if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.getElementById('ios-info').hidden=false;</script>
+<a class="apk" href="https://github.com/haidadm72-maker/polar-night/releases/download/android-0.27/PolarNight-0.27-debug.apk">Скачать APK для Android · 207,3 МБ</a>
 <p>Android 10 или новее · 64 бита · Vulkan 1.1<br>Для входа нужны интернет и аккаунт игры. Версии для iPhone пока нет.</p>
 <img class="game27" src="android/menu.png" width="1280" height="720" alt="BMW E34 на ночной трассе в меню игры. Снимок с эмулятора Android версии 0.26">
-<h2>Как начать</h2>
+<p>Это альфа-версия. На некоторых устройствах возможны вылеты и ошибки графики.</p><h2>Как начать</h2>
 <ol><li>Открой APK на телефоне. Если Android запросит разрешение, разреши установку для приложения, которым открыл файл.</li>
 <li>Нажми «Войти» и выбери тот же способ входа, что на ПК. Подтверди вход в браузере. Если браузер остался открыт, вернись в игру.</li>
 <li>Дождись подготовки графики Vulkan и нажми «Поехать».</li></ol>
-<p><strong>Прогресс с ПК.</strong> Общий аккаунт работает. Автоматический перенос пробега пока недоступен. Можно импортировать файл с ПК через меню аккаунта.</p>
+<p><strong>Прогресс с ПК.</strong> Общий аккаунт работает. Игра получает официальный пробег и время онлайн с ПК. Для локальных данных доступен импорт.</p>
 <h2>Что изменилось в 0.27</h2>
 <p>Исправили повторное открытие экрана входа. После подтверждения в Chrome игра может сама закрыть вкладку и продолжить загрузку.</p>
 <h2>Как обновить игру</h2>
