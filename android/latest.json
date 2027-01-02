@@ -1,9 +1,9 @@
 {
-  "notesRu": "Добавлен редактор сенсорного управления. Кнопки можно перемещать и сохранять для широких экранов. Улучшены фары, отражения и колея на снегу. Снижена нагрузка зимней сцены в Lite. У Mazda обороты меняются плавнее, исправлены щелчки при переключениях.",
-  "notesEn": "Customize and save touch controls, including on wide screens. Improved headlights, reflections and tire tracks in snow. Reduced winter rendering work in Lite mode. Smoother Mazda engine pitch and fewer clicks during gear changes.",
-  "versionCode": 34,
-  "versionName": "0.29-debug",
-  "url": "https://github.com/haidadm72-maker/polar-night/releases/download/android-0.29/PolarNight-0.29-debug.apk",
-  "sha256": "efe52f67b816716abad0182ad8b2f588cc122d844ecb8023e0c4731d30539076",
-  "size": 207444922
+  "notesRu": "В режиме совместимости используется упрощённое небо. При ошибке Vulkan −13 во время создания неба игра повторяет попытку с резервным шейдером. В отчёте о сбое запуска сохраняются доступные сведения о GPU и драйвере.",
+  "notesEn": "Safe mode uses a simpler sky. The game retries sky pipeline creation with a fallback shader on Vulkan error -13. Startup reports retain available GPU and driver details.",
+  "versionCode": 35,
+  "versionName": "0.29.1-debug",
+  "url": "https://github.com/haidadm72-maker/polar-night/releases/download/android-0.29.1/PolarNight-0.29.1-debug.apk",
+  "sha256": "4d66bde69adc0453b69e615245f02113d6e912fc02fa78c91c36721d7b5ec3e3",
+  "size": 207444988
 }
