@@ -1,9 +1,9 @@
 {
-  "notesRu": "Обновления теперь обязательны. Игра проверяет версию при запуске и в главном меню, не прерывая заезд. Облегчённая зимняя сцена для Adreno 610, 644, 710.",
-  "notesEn": "Updates are now required. Version checks run on launch and in the main menu without interrupting a drive. Lightweight winter rendering for Adreno 610, 644, 710.",
-  "versionCode": 31,
-  "versionName": "0.28.1-debug",
-  "url": "https://github.com/haidadm72-maker/polar-night/releases/download/android-0.28.1/PolarNight-0.28.1-debug.apk",
-  "sha256": "2b8741d691f942780326e4af0d9ec1ba35e2a46578014bbbb4e54259b16f893e",
-  "size": 207346543
+  "notesRu": "Добавлен редактор сенсорного управления. Кнопки можно перемещать и сохранять для широких экранов. Улучшены фары, отражения и колея на снегу. Снижена нагрузка зимней сцены в Lite. У Mazda обороты меняются плавнее, исправлены щелчки при переключениях.",
+  "notesEn": "Customize and save touch controls, including on wide screens. Improved headlights, reflections and tire tracks in snow. Reduced winter rendering work in Lite mode. Smoother Mazda engine pitch and fewer clicks during gear changes.",
+  "versionCode": 34,
+  "versionName": "0.29-debug",
+  "url": "https://github.com/haidadm72-maker/polar-night/releases/download/android-0.29/PolarNight-0.29-debug.apk",
+  "sha256": "efe52f67b816716abad0182ad8b2f588cc122d844ecb8023e0c4731d30539076",
+  "size": 207444922
 }
